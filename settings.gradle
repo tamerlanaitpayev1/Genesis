@@ -1,0 +1,14 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'project-genesis'
+include 'simulation-core', 'persistence', 'experiments'
+// The standalone engine can be built without resolving Minecraft or Fabric.
+if (!providers.gradleProperty('headlessOnly').isPresent()) {
+    include 'minecraft-mod'
+}

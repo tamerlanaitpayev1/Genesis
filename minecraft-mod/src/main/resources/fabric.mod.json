@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "genesis",
+  "version": "${version}",
+  "name": "Project Genesis",
+  "description": "Autonomous settlement simulation with an independent deterministic Java core.",
+  "environment": "*",
+  "entrypoints": { "main": ["dev.genesis.fabric.GenesisMod"] },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

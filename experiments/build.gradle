@@ -1,0 +1,12 @@
+plugins {
+    id 'application'
+}
+
+dependencies {
+    implementation project(':simulation-core')
+    implementation project(':persistence')
+}
+
+application {
+    mainClass = 'dev.genesis.cli.GenesisCli'
+}

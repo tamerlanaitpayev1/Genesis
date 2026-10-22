@@ -1,0 +1,11 @@
+.gradle/
+**/build/
+.tools/
+.idea/
+*.iml
+.vscode/
+minecraft-mod/run/
+saves/
+reports/
+runs/
+*.log
