@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "genesis:tin_ore",
+    "genesis:deepslate_tin_ore",
+    "genesis:oil_deposit",
+    "genesis:coal_generator",
+    "genesis:electric_furnace",
+    "genesis:oil_pump",
+    "genesis:refinery"
+  ]
+}

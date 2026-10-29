@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:metal_casing"
+    },
+    {
+      "item": "genesis:insulated_wire"
+    },
+    {
+      "item": "genesis:insulated_wire"
+    },
+    {
+      "item": "genesis:bronze_plate"
+    },
+    {
+      "item": "genesis:bronze_plate"
+    },
+    {
+      "item": "genesis:battery"
+    },
+    {
+      "item": "genesis:electric_motor"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "genesis:powered_drill"
+  }
+}

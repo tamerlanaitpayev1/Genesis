@@ -1,0 +1,22 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "minecraft:rail"
+                        },
+                        {
+                            "item":  "genesis:circuit"
+                        },
+                        {
+                            "item":  "genesis:iron_plate"
+                        },
+                        {
+                            "item":  "genesis:iron_plate"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:rail_signal",
+                   "count":  1
+               }
+}

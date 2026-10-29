@@ -1,0 +1,59 @@
+{
+  "version": 6,
+  "dimension": "minecraft:overworld",
+  "stockpile": {"x": 0, "y": 64, "z": 0},
+  "origin": {"x": 0, "y": 64, "z": 0},
+  "quarryCenter": {"x": 6, "y": 64, "z": 0},
+  "sawmill": {"x": -6, "y": 64, "z": 0},
+  "smelter": {"x": 6, "y": 64, "z": 3},
+  "relocation": {
+    "target": {"x": 16, "y": 64, "z": 0},
+    "workbench": {"x": 18, "y": 64, "z": 3},
+    "phase": "HAUL",
+    "shelterBlocks": [{"x": 20, "y": 64, "z": 0}],
+    "developmentPlan": [],
+    "farmPlots": []
+  },
+  "unusableTicks": 37,
+  "retiredBlocks": [{"x": -20, "y": 64, "z": 1}],
+  "tick": 17234,
+  "paused": true,
+  "residents": [
+    {
+      "id": "resident-1", "x": 7.25, "y": 64, "z": 0.75,
+      "hunger": 44.5, "thirst": 33.25, "fatigue": 12.125, "health": 73.5,
+      "task": "HAUL_DEPOSIT", "target": {"x": 16, "y": 64, "z": 0}, "destination": null,
+      "work": 3, "stalled": 7,
+      "cargo": {"minecraft:oak_log": 4},
+      "tools": {"minecraft:iron_pickaxe": 37, "minecraft:wooden_hoe": 17},
+      "recipe": null, "material": null,
+      "haul": "{Items:[{Slot:0b,id:\"minecraft:diamond\",count:17}]}",
+      "lastDecision": "Transporting the exact old colony stack"
+    },
+    {
+      "id": "resident-2", "x": 4.5, "y": 64, "z": 1.5,
+      "hunger": 98, "thirst": 100, "fatigue": 93, "health": 0,
+      "task": "IDLE", "target": null, "destination": null,
+      "work": 0, "stalled": 0, "cargo": {"minecraft:oak_log": 1}, "tools": {},
+      "recipe": null, "material": null, "haul": null,
+      "lastDecision": "Unmet needs; carried resources retained in the ledger"
+    }
+  ],
+  "shelterBlocks": [{"x": 0, "y": 64, "z": 2}],
+  "built": [{"x": 0, "y": 64, "z": 2}],
+  "replantSites": [{"x": -3, "y": 64, "z": 0}],
+  "initialItems": {"minecraft:oak_log": 42, "minecraft:diamond": 17, "minecraft:bread": 16},
+  "produced": {"minecraft:coal": 5},
+  "consumed": {"minecraft:oak_log": 1, "minecraft:bread": 2},
+  "developing": true,
+  "farmPlots": [{"x": 4, "y": 63, "z": 4}],
+  "developmentPlan": [{"position": {"x": 4, "y": 64, "z": 2}, "block": "minecraft:oak_planks", "material": "minecraft:oak_planks", "project": "WORKSHOP"}],
+  "developmentBuilt": [{"x": 4, "y": 64, "z": 2}],
+  "crafted": {"minecraft:oak_planks": 6},
+  "imported": {"minecraft:bread": 8},
+  "exported": {"minecraft:coal": 2},
+  "exchangeInput": {"x": 0, "y": 64, "z": 5},
+  "exchangeOutput": {"x": 0, "y": 64, "z": -5},
+  "exportReserves": {"minecraft:oak_log": 12},
+  "history": ["17233: interrupted physical haul", "17234: saved without creating a society"]
+}

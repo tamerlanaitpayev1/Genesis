@@ -1,0 +1,19 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:provider_chest"
+                        },
+                        {
+                            "item":  "genesis:advanced_circuit"
+                        },
+                        {
+                            "item":  "genesis:advanced_circuit"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:active_provider_chest",
+                   "count":  1
+               }
+}

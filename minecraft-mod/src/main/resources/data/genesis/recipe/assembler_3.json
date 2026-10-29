@@ -1,0 +1,25 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:assembler_2"
+                        },
+                        {
+                            "item":  "genesis:processing_unit"
+                        },
+                        {
+                            "item":  "genesis:processing_unit"
+                        },
+                        {
+                            "item":  "genesis:electric_motor"
+                        },
+                        {
+                            "item":  "genesis:electric_motor"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:assembler_3",
+                   "count":  1
+               }
+}

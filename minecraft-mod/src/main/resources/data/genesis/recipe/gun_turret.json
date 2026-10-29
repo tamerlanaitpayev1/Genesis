@@ -1,0 +1,37 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "minecraft:iron_ingot"
+                        },
+                        {
+                            "item":  "minecraft:iron_ingot"
+                        },
+                        {
+                            "item":  "minecraft:iron_ingot"
+                        },
+                        {
+                            "item":  "minecraft:iron_ingot"
+                        },
+                        {
+                            "item":  "minecraft:copper_ingot"
+                        },
+                        {
+                            "item":  "minecraft:copper_ingot"
+                        },
+                        {
+                            "item":  "genesis:gear"
+                        },
+                        {
+                            "item":  "genesis:gear"
+                        },
+                        {
+                            "item":  "genesis:circuit"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:gun_turret",
+                   "count":  1
+               }
+}

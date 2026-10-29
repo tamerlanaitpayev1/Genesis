@@ -1,0 +1,22 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:assembler"
+                        },
+                        {
+                            "item":  "genesis:pipe"
+                        },
+                        {
+                            "item":  "genesis:pipe"
+                        },
+                        {
+                            "item":  "genesis:circuit"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:fluid_emptier",
+                   "count":  1
+               }
+}

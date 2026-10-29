@@ -1,0 +1,25 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:electric_motor"
+                        },
+                        {
+                            "item":  "genesis:electric_motor"
+                        },
+                        {
+                            "item":  "genesis:advanced_circuit"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:exoskeleton_module",
+                   "count":  1
+               }
+}

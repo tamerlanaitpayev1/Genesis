@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "genesis:conveyor",
+    "genesis:coal_generator",
+    "genesis:electric_furnace",
+    "genesis:oil_pump",
+    "genesis:refinery"
+  ]
+}

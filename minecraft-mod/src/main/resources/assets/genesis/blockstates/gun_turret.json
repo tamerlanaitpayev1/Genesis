@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"genesis:block/gun_turret","y":0},"facing=east":{"model":"genesis:block/gun_turret","y":90},"facing=south":{"model":"genesis:block/gun_turret","y":180},"facing=west":{"model":"genesis:block/gun_turret","y":270}}}

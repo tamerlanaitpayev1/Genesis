@@ -1,0 +1,37 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:electric_motor"
+                        },
+                        {
+                            "item":  "genesis:electric_motor"
+                        },
+                        {
+                            "item":  "genesis:battery"
+                        },
+                        {
+                            "item":  "genesis:advanced_circuit"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:machine_frame"
+                        },
+                        {
+                            "item":  "genesis:machine_frame"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:utility_vehicle",
+                   "count":  1
+               }
+}

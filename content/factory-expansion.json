@@ -1,0 +1,1045 @@
+{
+    "nodes":  [
+                  {
+                      "id":  "heat_pipe",
+                      "ru":  "Тепловая труба",
+                      "en":  "Heat pipe",
+                      "texture":  "copper_block",
+                      "cost":  {
+                                   "minecraft:copper_ingot":  3,
+                                   "minecraft:iron_ingot":  1
+                               },
+                      "count":  4,
+                      "tech":  "nuclear_processing"
+                  },
+                  {
+                      "id":  "heat_exchanger",
+                      "ru":  "Теплообменник",
+                      "en":  "Heat exchanger",
+                      "texture":  "copper_block",
+                      "cost":  {
+                                   "genesis:boiler":  1,
+                                   "genesis:steel_plate":  3,
+                                   "genesis:pipe":  2
+                               },
+                      "count":  1,
+                      "tech":  "nuclear_processing"
+                  },
+                  {
+                      "id":  "steam_turbine",
+                      "ru":  "Паровая турбина",
+                      "en":  "Steam turbine",
+                      "texture":  "polished_deepslate",
+                      "cost":  {
+                                   "genesis:steam_engine":  1,
+                                   "genesis:steel_plate":  2,
+                                   "genesis:electric_motor":  1
+                               },
+                      "count":  1,
+                      "tech":  "nuclear_processing"
+                  },
+                  {
+                      "id":  "signal_wire",
+                      "ru":  "Сигнальный провод",
+                      "en":  "Signal wire",
+                      "texture":  "redstone_block",
+                      "cost":  {
+                                   "genesis:copper_wire":  2,
+                                   "minecraft:redstone":  1
+                               },
+                      "count":  4,
+                      "tech":  "automation"
+                  },
+                  {
+                      "id":  "constant_combinator",
+                      "ru":  "Постоянный комбинатор",
+                      "en":  "Constant combinator",
+                      "texture":  "redstone_block",
+                      "cost":  {
+                                   "genesis:circuit":  2,
+                                   "minecraft:redstone":  2,
+                                   "genesis:iron_plate":  1
+                               },
+                      "count":  1,
+                      "tech":  "automation"
+                  },
+                  {
+                      "id":  "arithmetic_combinator",
+                      "ru":  "Арифметический комбинатор",
+                      "en":  "Arithmetic combinator",
+                      "texture":  "quartz_block_side",
+                      "cost":  {
+                                   "genesis:circuit":  2,
+                                   "minecraft:redstone":  2,
+                                   "minecraft:quartz":  1
+                               },
+                      "count":  1,
+                      "tech":  "automation"
+                  },
+                  {
+                      "id":  "decider_combinator",
+                      "ru":  "Условный комбинатор",
+                      "en":  "Decider combinator",
+                      "texture":  "lapis_block",
+                      "cost":  {
+                                   "genesis:circuit":  2,
+                                   "minecraft:redstone":  2,
+                                   "minecraft:lapis_lazuli":  1
+                               },
+                      "count":  1,
+                      "tech":  "automation"
+                  },
+                  {
+                      "id":  "signal_reader",
+                      "ru":  "Датчик ресурсов",
+                      "en":  "Resource signal reader",
+                      "texture":  "observer_front",
+                      "cost":  {
+                                   "genesis:circuit":  2,
+                                   "genesis:iron_plate":  2,
+                                   "minecraft:quartz":  1
+                               },
+                      "count":  1,
+                      "tech":  "automation"
+                  },
+                  {
+                      "id":  "rail_signal",
+                      "ru":  "Железнодорожный сигнал",
+                      "en":  "Rail signal",
+                      "texture":  "redstone_block",
+                      "cost":  {
+                                   "minecraft:rail":  1,
+                                   "genesis:circuit":  1,
+                                   "genesis:iron_plate":  2
+                               },
+                      "count":  1,
+                      "tech":  "logistics"
+                  },
+                  {
+                      "id":  "rail_chain_signal",
+                      "ru":  "Цепной железнодорожный сигнал",
+                      "en":  "Rail chain signal",
+                      "texture":  "lapis_block",
+                      "cost":  {
+                                   "genesis:rail_signal":  1,
+                                   "genesis:circuit":  1,
+                                   "minecraft:quartz":  1
+                               },
+                      "count":  1,
+                      "tech":  "logistics"
+                  },
+                  {
+                      "id":  "assembler_2",
+                      "ru":  "Сборщик II",
+                      "en":  "Assembler II",
+                      "texture":  "copper_block",
+                      "cost":  {
+                                   "genesis:assembler":  1,
+                                   "genesis:steel_plate":  2,
+                                   "genesis:circuit":  2
+                               },
+                      "count":  1,
+                      "tech":  "steel_processing"
+                  },
+                  {
+                      "id":  "assembler_3",
+                      "ru":  "Сборщик III",
+                      "en":  "Assembler III",
+                      "texture":  "emerald_block",
+                      "cost":  {
+                                   "genesis:assembler_2":  1,
+                                   "genesis:processing_unit":  2,
+                                   "genesis:electric_motor":  2
+                               },
+                      "count":  1,
+                      "tech":  "high_technology"
+                  },
+                  {
+                      "id":  "beacon",
+                      "ru":  "Маяк модулей",
+                      "en":  "Module beacon",
+                      "texture":  "beacon",
+                      "cost":  {
+                                   "genesis:steel_plate":  2,
+                                   "genesis:advanced_circuit":  2,
+                                   "genesis:copper_coil":  2,
+                                   "minecraft:glass":  2
+                               },
+                      "count":  1,
+                      "tech":  "advanced_electronics"
+                  },
+                  {
+                      "id":  "rocket_silo",
+                      "ru":  "Ракетная шахта",
+                      "en":  "Rocket silo",
+                      "texture":  "obsidian",
+                      "cost":  {
+                                   "genesis:steel_plate":  2,
+                                   "genesis:processing_unit":  2,
+                                   "genesis:electric_motor":  2,
+                                   "minecraft:obsidian":  2
+                               },
+                      "count":  1,
+                      "tech":  "rocket_engineering"
+                  },
+                  {
+                      "id":  "underground_pipe",
+                      "ru":  "Подземная труба",
+                      "en":  "Underground pipe",
+                      "texture":  "copper_block",
+                      "cost":  {
+                                   "genesis:pipe":  2,
+                                   "genesis:iron_plate":  2
+                               },
+                      "count":  2,
+                      "tech":  "logistics"
+                  },
+                  {
+                      "id":  "fluid_filler",
+                      "ru":  "Упаковщик жидкостей",
+                      "en":  "Fluid container filler",
+                      "texture":  "light_blue_concrete",
+                      "cost":  {
+                                   "genesis:assembler":  1,
+                                   "genesis:pipe":  2,
+                                   "genesis:circuit":  1
+                               },
+                      "count":  1,
+                      "tech":  "oil_processing"
+                  },
+                  {
+                      "id":  "fluid_emptier",
+                      "ru":  "Распаковщик жидкостей",
+                      "en":  "Fluid container emptier",
+                      "texture":  "blue_concrete",
+                      "cost":  {
+                                   "genesis:assembler":  1,
+                                   "genesis:pipe":  2,
+                                   "genesis:circuit":  1
+                               },
+                      "count":  1,
+                      "tech":  "oil_processing"
+                  },
+                  {
+                      "id":  "burner_inserter",
+                      "ru":  "Топливный манипулятор",
+                      "en":  "Burner inserter",
+                      "texture":  "furnace_side",
+                      "cost":  {
+                                   "minecraft:iron_ingot":  2,
+                                   "minecraft:copper_ingot":  1,
+                                   "minecraft:furnace":  1
+                               },
+                      "count":  1,
+                      "tech":  null
+                  },
+                  {
+                      "id":  "long_inserter",
+                      "ru":  "Длинный манипулятор",
+                      "en":  "Long inserter",
+                      "texture":  "red_concrete",
+                      "cost":  {
+                                   "genesis:inserter":  1,
+                                   "genesis:gear":  2,
+                                   "genesis:iron_plate":  2
+                               },
+                      "count":  1,
+                      "tech":  "logistics"
+                  },
+                  {
+                      "id":  "stack_inserter",
+                      "ru":  "Пакетный манипулятор",
+                      "en":  "Stack inserter",
+                      "texture":  "green_concrete",
+                      "cost":  {
+                                   "genesis:fast_inserter":  1,
+                                   "genesis:advanced_circuit":  2,
+                                   "genesis:gear":  2
+                               },
+                      "count":  1,
+                      "tech":  "advanced_electronics"
+                  },
+                  {
+                      "id":  "gun_turret",
+                      "en":  "Gun turret",
+                      "ru":  "Пулемётная турель",
+                      "texture":  "dispenser_front",
+                      "cost":  {
+                                   "minecraft:iron_ingot":  4,
+                                   "minecraft:copper_ingot":  2,
+                                   "genesis:gear":  2,
+                                   "genesis:circuit":  1
+                               },
+                      "count":  1,
+                      "tech":  "military_engineering"
+                  },
+                  {
+                      "id":  "radar",
+                      "en":  "Radar",
+                      "ru":  "Радар",
+                      "texture":  "redstone_block",
+                      "cost":  {
+                                   "minecraft:iron_ingot":  4,
+                                   "minecraft:copper_ingot":  2,
+                                   "genesis:circuit":  2,
+                                   "minecraft:redstone":  1
+                               },
+                      "count":  1,
+                      "tech":  "automation"
+                  },
+                  {
+                      "id":  "air_filter",
+                      "en":  "Air filter",
+                      "ru":  "Воздушный фильтр",
+                      "texture":  "sponge",
+                      "cost":  {
+                                   "minecraft:iron_ingot":  4,
+                                   "minecraft:copper_ingot":  2,
+                                   "minecraft:charcoal":  1,
+                                   "genesis:electric_motor":  1
+                               },
+                      "count":  1,
+                      "tech":  "advanced_electronics"
+                  },
+                  {
+                      "id":  "statistics_monitor",
+                      "en":  "Production monitor",
+                      "ru":  "Монитор производства",
+                      "texture":  "observer_front",
+                      "cost":  {
+                                   "minecraft:iron_ingot":  2,
+                                   "minecraft:glass":  2,
+                                   "genesis:circuit":  2,
+                                   "minecraft:redstone":  1
+                               },
+                      "count":  1,
+                      "tech":  "automation"
+                  },
+                  {
+                      "id":  "equipment_charger",
+                      "en":  "Equipment charger",
+                      "ru":  "Зарядная станция снаряжения",
+                      "texture":  "redstone_block",
+                      "cost":  {
+                                   "genesis:machine_frame":  1,
+                                   "genesis:circuit":  2,
+                                   "genesis:copper_wire":  2,
+                                   "genesis:battery":  1
+                               },
+                      "count":  1,
+                      "tech":  "advanced_electronics"
+                  },
+                  {
+                      "id":  "storage_chest",
+                      "en":  "Logistic storage",
+                      "ru":  "Логистическое хранилище",
+                      "texture":  "barrel_top",
+                      "cost":  {
+                                   "genesis:provider_chest":  1,
+                                   "genesis:iron_plate":  2
+                               },
+                      "count":  1,
+                      "tech":  "logistics"
+                  },
+                  {
+                      "id":  "buffer_chest",
+                      "en":  "Buffer chest",
+                      "ru":  "Буферный склад",
+                      "texture":  "barrel_top",
+                      "cost":  {
+                                   "genesis:requester_chest":  1,
+                                   "genesis:provider_chest":  1,
+                                   "genesis:circuit":  2
+                               },
+                      "count":  1,
+                      "tech":  "logistics"
+                  },
+                  {
+                      "id":  "active_provider_chest",
+                      "en":  "Active provider chest",
+                      "ru":  "Активный склад поставщика",
+                      "texture":  "barrel_top",
+                      "cost":  {
+                                   "genesis:provider_chest":  1,
+                                   "genesis:advanced_circuit":  2
+                               },
+                      "count":  1,
+                      "tech":  "advanced_electronics"
+                  },
+                  {
+                      "id":  "laser_turret",
+                      "ru":  "Лазерная турель",
+                      "en":  "Laser turret",
+                      "texture":  "quartz_block_side",
+                      "cost":  {
+                                   "genesis:battery":  2,
+                                   "genesis:gun_turret":  1,
+                                   "genesis:advanced_circuit":  2,
+                                   "genesis:steel_plate":  2
+                               },
+                      "count":  1,
+                      "tech":  "military_engineering"
+                  },
+                  {
+                      "id":  "flamethrower_turret",
+                      "ru":  "Огнемётная турель",
+                      "en":  "Flamethrower turret",
+                      "texture":  "copper_block",
+                      "cost":  {
+                                   "genesis:fluid_tank":  1,
+                                   "genesis:pipe":  2,
+                                   "genesis:gun_turret":  1,
+                                   "genesis:steel_plate":  2
+                               },
+                      "count":  1,
+                      "tech":  "military_engineering"
+                  },
+                  {
+                      "id": "ore_crusher",
+                      "ru": "Рудная дробилка",
+                      "en": "Ore crusher",
+                      "texture": "furnace_front",
+                      "cost": {
+                          "genesis:machine_frame": 1,
+                          "genesis:iron_plate": 2,
+                          "genesis:gear": 2,
+                          "genesis:circuit": 1,
+                          "minecraft:piston": 1
+                      },
+                      "count": 1,
+                      "tech": "automation"
+                  },
+                  {
+                      "id": "ore_washer",
+                      "ru": "Рудопромывочная машина",
+                      "en": "Ore washer",
+                      "texture": "prismarine",
+                      "cost": {
+                          "genesis:metal_casing": 1,
+                          "genesis:bronze_plate": 2,
+                          "genesis:pipe": 2,
+                          "genesis:rubber": 1,
+                          "genesis:insulated_wire": 1,
+                          "genesis:circuit": 1,
+                          "minecraft:bucket": 1
+                      },
+                      "count": 1,
+                      "tech": "steel_processing"
+                  },
+                  {
+                      "id": "thermal_separator",
+                      "ru": "Термический сепаратор",
+                      "en": "Thermal separator",
+                      "texture": "blast_furnace_front",
+                      "cost": {
+                          "genesis:metal_casing": 1,
+                          "genesis:lead_plate": 2,
+                          "genesis:carbon_plate": 1,
+                          "genesis:electric_motor": 1,
+                          "genesis:advanced_circuit": 1,
+                          "genesis:insulated_wire": 1
+                      },
+                      "count": 1,
+                      "tech": "advanced_electronics"
+                  },
+                  {
+                      "id": "compressor",
+                      "ru": "Компрессор",
+                      "en": "Compressor",
+                      "texture": "piston_top",
+                      "cost": {
+                          "genesis:machine_frame": 1,
+                          "genesis:steel_plate": 2,
+                          "minecraft:piston": 1,
+                          "genesis:circuit": 1
+                      },
+                      "count": 1,
+                      "tech": "steel_processing"
+                  },
+                  {
+                      "id": "extractor",
+                      "ru": "Экстрактор",
+                      "en": "Extractor",
+                      "texture": "honeycomb_block",
+                      "cost": {
+                          "genesis:machine_frame": 1,
+                          "genesis:copper_plate": 2,
+                          "genesis:circuit": 1,
+                          "minecraft:piston": 1
+                      },
+                      "count": 1,
+                      "tech": "automation"
+                  },
+                  {
+                      "id": "metal_former",
+                      "ru": "Металлоформовочный станок",
+                      "en": "Metal former",
+                      "texture": "anvil",
+                      "cost": {
+                          "genesis:machine_frame": 1,
+                          "genesis:iron_plate": 2,
+                          "genesis:gear": 2,
+                          "minecraft:piston": 1,
+                          "genesis:circuit": 1
+                      },
+                      "count": 1,
+                      "tech": "automation"
+                  },
+                  {
+                      "id": "recycler",
+                      "ru": "Переработчик металлолома",
+                      "en": "Metal recycler",
+                      "texture": "hopper_inside",
+                      "cost": {
+                          "genesis:metal_casing": 1,
+                          "genesis:bronze_plate": 2,
+                          "genesis:gear": 1,
+                          "genesis:circuit": 1,
+                          "genesis:carbon_plate": 1
+                      },
+                      "count": 1,
+                      "tech": "steel_processing"
+                  },
+                  {
+                      "id": "alloy_furnace",
+                      "ru": "Сплавная печь",
+                      "en": "Alloy furnace",
+                      "texture": "blast_furnace_front",
+                      "cost": {
+                          "genesis:factory_furnace": 1,
+                          "genesis:metal_casing": 1,
+                          "genesis:copper_plate": 2,
+                          "genesis:rubber": 2,
+                          "genesis:circuit": 1
+                      },
+                      "count": 1,
+                      "tech": "steel_processing"
+                  },
+                  {
+                      "id": "mv_cable",
+                      "ru": "Кабель среднего напряжения",
+                      "en": "Medium-voltage cable",
+                      "texture": "cyan_concrete",
+                      "cost": {
+                          "genesis:insulated_wire": 2,
+                          "genesis:copper_plate": 1,
+                          "genesis:rubber": 1
+                      },
+                      "count": 4,
+                      "tech": "automation"
+                  },
+                  {
+                      "id": "hv_cable",
+                      "ru": "Кабель высокого напряжения",
+                      "en": "High-voltage cable",
+                      "texture": "purple_concrete",
+                      "cost": {
+                          "genesis:insulated_wire": 2,
+                          "genesis:lead_plate": 1,
+                          "genesis:plastic": 2
+                      },
+                      "count": 4,
+                      "tech": "advanced_electronics"
+                  },
+                  {
+                      "id": "lv_mv_transformer",
+                      "ru": "Трансформатор НН → СН",
+                      "en": "Transformer LV → MV",
+                      "texture": "cyan_concrete",
+                      "cost": {
+                          "genesis:metal_casing": 1,
+                          "genesis:copper_coil": 2,
+                          "genesis:insulated_wire": 2,
+                          "genesis:circuit": 1,
+                          "genesis:tin_plate": 1
+                      },
+                      "count": 1,
+                      "tech": "automation"
+                  },
+                  {
+                      "id": "mv_lv_transformer",
+                      "ru": "Трансформатор СН → НН",
+                      "en": "Transformer MV → LV",
+                      "texture": "lime_concrete",
+                      "cost": {
+                          "genesis:metal_casing": 1,
+                          "genesis:copper_coil": 2,
+                          "genesis:insulated_wire": 2,
+                          "genesis:circuit": 1,
+                          "genesis:iron_plate": 1
+                      },
+                      "count": 1,
+                      "tech": "automation"
+                  },
+                  {
+                      "id": "mv_hv_transformer",
+                      "ru": "Трансформатор СН → ВН",
+                      "en": "Transformer MV → HV",
+                      "texture": "purple_concrete",
+                      "cost": {
+                          "genesis:metal_casing": 2,
+                          "genesis:copper_coil": 2,
+                          "genesis:lead_plate": 1,
+                          "genesis:advanced_circuit": 1,
+                          "genesis:carbon_plate": 1,
+                          "genesis:insulated_wire": 1
+                      },
+                      "count": 1,
+                      "tech": "advanced_electronics"
+                  },
+                  {
+                      "id": "hv_mv_transformer",
+                      "ru": "Трансформатор ВН → СН",
+                      "en": "Transformer HV → MV",
+                      "texture": "cyan_concrete",
+                      "cost": {
+                          "genesis:metal_casing": 2,
+                          "genesis:copper_coil": 2,
+                          "genesis:lead_plate": 1,
+                          "genesis:advanced_circuit": 1,
+                          "genesis:carbon_plate": 1,
+                          "genesis:insulated_wire": 1
+                      },
+                      "count": 1,
+                      "tech": "advanced_electronics"
+                  }
+              ],
+    "items":  [
+                  {
+                      "id":  "processing_unit",
+                      "ru":  "Процессорный блок",
+                      "en":  "Processing unit",
+                      "texture":  "comparator"
+                  },
+                  {
+                      "id":  "low_density_structure",
+                      "ru":  "Лёгкая конструкция",
+                      "en":  "Low density structure",
+                      "texture":  "paper"
+                  },
+                  {
+                      "id":  "solid_fuel",
+                      "ru":  "Твёрдое топливо",
+                      "en":  "Solid fuel",
+                      "texture":  "coal"
+                  },
+                  {
+                      "id":  "rocket_fuel",
+                      "ru":  "Ракетное топливо",
+                      "en":  "Rocket fuel",
+                      "texture":  "blaze_powder"
+                  },
+                  {
+                      "id":  "rocket_part",
+                      "ru":  "Ракетная секция",
+                      "en":  "Rocket section",
+                      "texture":  "iron_ingot"
+                  },
+                  {
+                      "id":  "satellite",
+                      "ru":  "Спутник",
+                      "en":  "Satellite",
+                      "texture":  "end_crystal"
+                  },
+                  {
+                      "id":  "science_military",
+                      "ru":  "Военный научный пакет",
+                      "en":  "Military science pack",
+                      "texture":  "gray_dye"
+                  },
+                  {
+                      "id":  "science_production",
+                      "ru":  "Производственный научный пакет",
+                      "en":  "Production science pack",
+                      "texture":  "purple_dye"
+                  },
+                  {
+                      "id":  "science_hightech",
+                      "ru":  "Высокотехнологичный научный пакет",
+                      "en":  "High technology science pack",
+                      "texture":  "yellow_dye"
+                  },
+                  {
+                      "id":  "science_space",
+                      "ru":  "Космический научный пакет",
+                      "en":  "Space science pack",
+                      "texture":  "white_dye"
+                  },
+                  {
+                      "id":  "enriched_uranium",
+                      "ru":  "Обогащённый игровой уран",
+                      "en":  "Enriched game uranium",
+                      "texture":  "lime_dye"
+                  },
+                  {
+                      "id":  "uranium_residue",
+                      "ru":  "Урановый остаток",
+                      "en":  "Uranium residue",
+                      "texture":  "green_dye"
+                  },
+                  {
+                      "id":  "repair_pack",
+                      "ru":  "Ремонтный набор",
+                      "en":  "Repair pack",
+                      "texture":  "iron_ingot"
+                  },
+                  {
+                      "id":  "ammunition",
+                      "ru":  "Патроны",
+                      "en":  "Ammunition",
+                      "texture":  "iron_nugget"
+                  },
+                  {
+                      "id":  "water_canister",
+                      "ru":  "Вода в канистре",
+                      "en":  "water canister",
+                      "texture":  "bucket"
+                  },
+                  {
+                      "id":  "steam_canister",
+                      "ru":  "Пар в канистре",
+                      "en":  "steam canister",
+                      "texture":  "bucket"
+                  },
+                  {
+                      "id":  "heavy_oil_canister",
+                      "ru":  "Тяжёлая нефть в канистре",
+                      "en":  "heavy oil canister",
+                      "texture":  "bucket"
+                  },
+                  {
+                      "id":  "light_oil_canister",
+                      "ru":  "Лёгкая нефть в канистре",
+                      "en":  "light oil canister",
+                      "texture":  "bucket"
+                  },
+                  {
+                      "id":  "petroleum_canister",
+                      "ru":  "Нефтяной газ в канистре",
+                      "en":  "petroleum canister",
+                      "texture":  "bucket"
+                  },
+                  {
+                      "id":  "lubricant_canister",
+                      "ru":  "Смазка в канистре",
+                      "en":  "lubricant canister",
+                      "texture":  "bucket"
+                  },
+                  {
+                      "id":  "sulfuric_acid_canister",
+                      "ru":  "Серная кислота в канистре",
+                      "en":  "sulfuric acid canister",
+                      "texture":  "bucket"
+                  },
+                  {
+                      "id":  "modular_armor",
+                      "en":  "Modular armor",
+                      "ru":  "Модульная броня",
+                      "texture":  "iron_chestplate",
+                      "cost":  {
+                                   "minecraft:iron_chestplate":  1,
+                                   "genesis:steel_plate":  4,
+                                   "genesis:circuit":  2,
+                                   "genesis:battery":  2
+                               },
+                      "count":  1,
+                      "tech":  "advanced_electronics"
+                  },
+                  {
+                      "id":  "energy_shield_module",
+                      "en":  "Energy shield module",
+                      "ru":  "Модуль энергетического щита",
+                      "texture":  "totem_of_undying",
+                      "cost":  {
+                                   "genesis:steel_plate":  2,
+                                   "genesis:advanced_circuit":  2,
+                                   "genesis:battery":  2
+                               },
+                      "count":  1,
+                      "tech":  "advanced_electronics"
+                  },
+                  {
+                      "id":  "exoskeleton_module",
+                      "en":  "Exoskeleton module",
+                      "ru":  "Модуль экзоскелета",
+                      "texture":  "iron_boots",
+                      "cost":  {
+                                   "genesis:steel_plate":  2,
+                                   "genesis:electric_motor":  2,
+                                   "genesis:advanced_circuit":  1
+                               },
+                      "count":  1,
+                      "tech":  "advanced_electronics"
+                  },
+                  {
+                      "id":  "night_vision_module",
+                      "en":  "Night vision module",
+                      "ru":  "Модуль ночного зрения",
+                      "texture":  "spyglass",
+                      "cost":  {
+                                   "genesis:advanced_circuit":  2,
+                                   "minecraft:redstone":  2,
+                                   "minecraft:glass":  1
+                               },
+                      "count":  1,
+                      "tech":  "advanced_electronics"
+                  },
+                  {
+                      "id":  "prospector",
+                      "en":  "Geological scanner",
+                      "ru":  "Геологический сканер",
+                      "texture":  "compass_16",
+                      "cost":  {
+                                   "minecraft:iron_ingot":  2,
+                                   "minecraft:copper_ingot":  2,
+                                   "minecraft:redstone":  1,
+                                   "minecraft:quartz":  1
+                               },
+                      "count":  1,
+                      "tech":  "automation"
+                  },
+                  {
+                      "id":  "utility_vehicle",
+                      "en":  "Utility vehicle",
+                      "ru":  "Грузовой вездеход",
+                      "texture":  "minecart",
+                      "cost":  {
+                                   "genesis:electric_motor":  2,
+                                   "genesis:battery":  1,
+                                   "genesis:advanced_circuit":  1,
+                                   "genesis:steel_plate":  3,
+                                   "genesis:machine_frame":  2
+                               },
+                      "count":  1,
+                      "tech":  "advanced_electronics"
+                  },
+                  {
+                      "id": "crushed_iron",
+                      "ru": "Дроблёная руда железа",
+                      "en": "Crushed iron ore",
+                      "texture": "iron_ingot"
+                  },
+                  {
+                      "id": "washed_iron",
+                      "ru": "Промытая руда железа",
+                      "en": "Washed iron ore",
+                      "texture": "iron_ingot"
+                  },
+                  {
+                      "id": "iron_dust",
+                      "ru": "Железная пыль",
+                      "en": "Iron dust",
+                      "texture": "sugar"
+                  },
+                  {
+                      "id": "tiny_iron_dust",
+                      "ru": "Малая кучка пыли железа",
+                      "en": "Tiny iron dust",
+                      "texture": "sugar"
+                  },
+                  {
+                      "id": "crushed_copper",
+                      "ru": "Дроблёная руда меди",
+                      "en": "Crushed copper ore",
+                      "texture": "copper_ingot"
+                  },
+                  {
+                      "id": "washed_copper",
+                      "ru": "Промытая руда меди",
+                      "en": "Washed copper ore",
+                      "texture": "copper_ingot"
+                  },
+                  {
+                      "id": "copper_dust",
+                      "ru": "Медная пыль",
+                      "en": "Copper dust",
+                      "texture": "redstone"
+                  },
+                  {
+                      "id": "tiny_copper_dust",
+                      "ru": "Малая кучка пыли меди",
+                      "en": "Tiny copper dust",
+                      "texture": "redstone"
+                  },
+                  {
+                      "id": "crushed_gold",
+                      "ru": "Дроблёная руда золота",
+                      "en": "Crushed gold ore",
+                      "texture": "gold_ingot"
+                  },
+                  {
+                      "id": "washed_gold",
+                      "ru": "Промытая руда золота",
+                      "en": "Washed gold ore",
+                      "texture": "gold_ingot"
+                  },
+                  {
+                      "id": "gold_dust",
+                      "ru": "Золотая пыль",
+                      "en": "Gold dust",
+                      "texture": "glowstone_dust"
+                  },
+                  {
+                      "id": "tiny_gold_dust",
+                      "ru": "Малая кучка пыли золота",
+                      "en": "Tiny gold dust",
+                      "texture": "glowstone_dust"
+                  },
+                  {
+                      "id": "crushed_tin",
+                      "ru": "Дроблёная руда олова",
+                      "en": "Crushed tin ore",
+                      "texture": "iron_ingot"
+                  },
+                  {
+                      "id": "washed_tin",
+                      "ru": "Промытая руда олова",
+                      "en": "Washed tin ore",
+                      "texture": "iron_ingot"
+                  },
+                  {
+                      "id": "tin_dust",
+                      "ru": "Оловянная пыль",
+                      "en": "Tin dust",
+                      "texture": "sugar"
+                  },
+                  {
+                      "id": "tiny_tin_dust",
+                      "ru": "Малая кучка пыли олова",
+                      "en": "Tiny tin dust",
+                      "texture": "sugar"
+                  },
+                  {
+                      "id": "crushed_lead",
+                      "ru": "Дроблёная руда свинца",
+                      "en": "Crushed lead ore",
+                      "texture": "netherite_scrap"
+                  },
+                  {
+                      "id": "washed_lead",
+                      "ru": "Промытая руда свинца",
+                      "en": "Washed lead ore",
+                      "texture": "netherite_scrap"
+                  },
+                  {
+                      "id": "lead_dust",
+                      "ru": "Свинцовая пыль",
+                      "en": "Lead dust",
+                      "texture": "gunpowder"
+                  },
+                  {
+                      "id": "tiny_lead_dust",
+                      "ru": "Малая кучка пыли свинца",
+                      "en": "Tiny lead dust",
+                      "texture": "gunpowder"
+                  },
+                  {
+                      "id": "tin_ingot",
+                      "ru": "Оловянный слиток",
+                      "en": "Tin ingot",
+                      "texture": "iron_ingot"
+                  },
+                  {
+                      "id": "lead_ingot",
+                      "ru": "Свинцовый слиток",
+                      "en": "Lead ingot",
+                      "texture": "netherite_ingot"
+                  },
+                  {
+                      "id": "bronze_ingot",
+                      "ru": "Бронзовый слиток",
+                      "en": "Bronze ingot",
+                      "texture": "copper_ingot"
+                  },
+                  {
+                      "id": "tin_plate",
+                      "ru": "Оловянная пластина",
+                      "en": "Tin plate",
+                      "texture": "iron_ingot"
+                  },
+                  {
+                      "id": "lead_plate",
+                      "ru": "Свинцовая пластина",
+                      "en": "Lead plate",
+                      "texture": "netherite_ingot"
+                  },
+                  {
+                      "id": "bronze_plate",
+                      "ru": "Бронзовая пластина",
+                      "en": "Bronze plate",
+                      "texture": "copper_ingot"
+                  },
+                  {
+                      "id": "rubber",
+                      "ru": "Резина",
+                      "en": "Rubber",
+                      "texture": "dried_kelp"
+                  },
+                  {
+                      "id": "carbon_fibre",
+                      "ru": "Углеродное волокно",
+                      "en": "Carbon fibre",
+                      "texture": "black_dye"
+                  },
+                  {
+                      "id": "carbon_mesh",
+                      "ru": "Углеродная сетка",
+                      "en": "Carbon mesh",
+                      "texture": "string"
+                  },
+                  {
+                      "id": "carbon_plate",
+                      "ru": "Углеродная пластина",
+                      "en": "Carbon plate",
+                      "texture": "netherite_scrap"
+                  },
+                  {
+                      "id": "metal_casing",
+                      "ru": "Металлический корпус",
+                      "en": "Metal casing",
+                      "texture": "iron_ingot"
+                  },
+                  {
+                      "id": "insulated_wire",
+                      "ru": "Изолированный провод",
+                      "en": "Insulated wire",
+                      "texture": "string"
+                  },
+                  {
+                      "id": "metal_scrap",
+                      "ru": "Железный лом",
+                      "en": "Ferrous scrap",
+                      "texture": "iron_nugget"
+                  },
+                  {
+                      "id": "powered_drill",
+                      "ru": "Ручной электробур",
+                      "en": "Powered Drill",
+                      "texture": "iron_pickaxe",
+                      "cost": {
+                          "genesis:metal_casing": 1,
+                          "genesis:insulated_wire": 2,
+                          "genesis:bronze_plate": 2,
+                          "genesis:battery": 1,
+                          "genesis:electric_motor": 1
+                      },
+                      "count": 1,
+                      "tech": "advanced_electronics"
+                  },
+                  {
+                      "id": "powered_chainsaw",
+                      "ru": "Электропила",
+                      "en": "Powered Chainsaw",
+                      "texture": "iron_axe",
+                      "cost": {
+                          "genesis:metal_casing": 1,
+                          "genesis:insulated_wire": 2,
+                          "genesis:carbon_plate": 2,
+                          "genesis:battery": 1,
+                          "genesis:electric_motor": 1
+                      },
+                      "count": 1,
+                      "tech": "advanced_electronics"
+                  }
+              ]
+}

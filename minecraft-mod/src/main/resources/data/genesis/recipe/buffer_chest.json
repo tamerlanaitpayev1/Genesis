@@ -1,0 +1,22 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:requester_chest"
+                        },
+                        {
+                            "item":  "genesis:provider_chest"
+                        },
+                        {
+                            "item":  "genesis:circuit"
+                        },
+                        {
+                            "item":  "genesis:circuit"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:buffer_chest",
+                   "count":  1
+               }
+}

@@ -3,9 +3,13 @@
   "id": "genesis",
   "version": "${version}",
   "name": "Project Genesis",
-  "description": "Autonomous settlement simulation with an independent deterministic Java core.",
+  "description": "Autonomous settlements, finite resources, industrial automation and bounded structural physics with an independent Java simulation core.",
   "environment": "*",
-  "entrypoints": { "main": ["dev.genesis.fabric.GenesisMod"] },
+  "entrypoints": {
+    "main": ["dev.genesis.fabric.GenesisMod", "dev.genesis.fabric.live.LiveBridge"],
+    "client": ["dev.genesis.fabric.client.GenesisClient"]
+  },
+  "mixins": ["genesis.mixins.json"],
   "depends": {
     "fabricloader": ">=0.16.14",
     "minecraft": "1.21.1",

@@ -1,0 +1,45 @@
+{
+  "sourceCheckpoint": "6c31bf5674bcc30f50ac12e642c8a8553ffee047",
+  "native": [
+    {
+      "xml": "native-fixtures-third.xml",
+      "tests": 26,
+      "sha256": "47cc3d18ed67aa4b9f32307b74b7bc60804762bd505ebb4245320261666c301b"
+    },
+    {
+      "xml": "native-remaining-third.xml",
+      "tests": 502,
+      "sha256": "935b2fbf93d028453b69d772491b96527d044e26a00c9ee7d59f595500aa891b"
+    }
+  ],
+  "nativeTotal": 528,
+  "java": {
+    "simulation-core": 461,
+    "persistence": 92,
+    "experiments": 60,
+    "minecraft-mod": 179
+  },
+  "javaTotal": 792,
+  "excluded": [
+    "dev.genesis.fabric.FoodSustainabilityGameTests",
+    "dev.genesis.fabric.experiment.ContinentChunkGameTests"
+  ],
+  "productionJar": "C:\\Users\\Тамерлан\\civilization\\releases\\genesis-personal-learning-20261028\\genesis-0.1.0-alpha.1.jar",
+  "bytes": 1924218,
+  "jarSha256": "f13766a0dd12dbe62458363373bf869421493a9b26f46386a46ed35007aaaee7",
+  "bundledModelSha256": {
+    "1": "e397f1e54c8eb5c7fd5a096da329ec1f4ea37b46f3c7beb3fcb1b84f0318a738",
+    "2": "078cad98d16783cdd2e7714143e1a936045326c152a47cbf3daab10f43cb4c18"
+  },
+  "productionEntrypoints": {
+    "main": [
+      "dev.genesis.fabric.GenesisMod",
+      "dev.genesis.fabric.live.LiveBridge"
+    ],
+    "client": [
+      "dev.genesis.fabric.client.GenesisClient"
+    ]
+  },
+  "schemaVersion": 16,
+  "limitation": "528 native checks are two sequential disjoint portions, not one monolithic run. Java unchanged inputs can be Gradle-up-to-date. No claim of autonomous supply or learning improvement."
+}

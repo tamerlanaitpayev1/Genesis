@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "package": "dev.genesis.fabric.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["MinecraftServerSaveFailureMixin", "HopperInventoryProtectionMixin", "FactoryBeltHopperMixin", "ScreenInventoryProtectionMixin",
+    "InventoryStorageAccess", "TransferInventoryProtectionMixin", "WorldMutationProtectionMixin",
+    "ExplosionWorldMutationProtectionMixin", "PistonWorldMutationProtectionMixin", "RailMinecartControlMixin", "WorldEntityLookupAccessor",
+    "DoubleInventoryAccess", "FurnaceInventoryProtectionMixin", "DispenserInventoryProtectionMixin", "GroundVehicleMovementMixin", "RailCargoRevisionMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

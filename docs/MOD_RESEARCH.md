@@ -1,0 +1,40 @@
+# Исследование модов: ресурсы, механизмы и физика
+
+Проверено 15 октября 2026 года для Genesis на Minecraft 1.21.1 / Fabric. Исходники и сведения о выпусках читались через веб. Сторонние репозитории, JAR, архивы, библиотеки и ресурсы модов на компьютер не скачивались; их код не запускался. Это выборочный разбор архитектуры исходников, а не аудит всех зависимостей или проверка соответствия готовых JAR исходникам. Отдельная облачная виртуальная машина для исполнения модов не использовалась.
+
+## Что удалось установить
+
+| Проект | Проверенная совместимость и лицензия | Решение для Genesis |
+| --- | --- | --- |
+| TerraFirmaCraft | Ветка 1.21.x: Minecraft 1.21.1, NeoForge, Java 21; EUPL-1.2 с указанными в репозитории исключениями | Полезны разделение пород и месторождений, поверхностная разведка. Прямой Fabric-модуль не подключён |
+| Geolosys | Вышла 8.0.0 beta для 1.21.1 NeoForge. Архив GitHub 1.20.1 — GPLv3; актуальный сервер исходников веб-инструмент прочитать не смог | Изучена архитектура архивной версии; выводы не являются проверкой кода новой beta |
+| Create / Create Fabric | Основная ветка 1.21.1 — NeoForge; проверенная официальная ветка Fabric — 1.20.1. Код — MIT, assets имеют отдельный запрет свободного использования | Использован общий принцип мощности и нагрузки. Код, графика, шестерни и зависимости Create не перенесены |
+| Tech Reborn | Публичная ветка 1.21.1: Fabric, версия 5.11.19, MIT; требует RebornCore и Energy API | Подходящий кандидат для будущего необязательного адаптера промышленности. Совместный запуск и все зависимости не проверялись; установка не выполнялась |
+| Valkyrien Skies 2 / Eureka | Проверенные официальные ветки — 1.20.1; соответственно LGPL-3.0 и Apache-2.0 | Это движение и плавучесть целого тела. Не заменяет расчёт опор отдельных построек |
+| Physics Mod | Официальный Fabric-выпуск для 1.21.1 есть; All Rights Reserved. Публичный репозиторий содержит документацию и API, а не весь физический движок | Не включён: открытого движка для лицензированного переноса не установлено |
+
+Версии и лицензии подтверждены первичными страницами: [TFC: сборка](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/1.21.x/build.gradle.kts), [TFC: лицензия](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/1.21.x/LICENSE.txt); [Geolosys: выпуск 13.10.2026](https://www.curseforge.com/minecraft/mc-mods/geolosys/files/9153179), [архив и ссылка на новый сервер](https://github.com/oitsjustjose/Geolosys), [GPLv3 архива](https://github.com/oitsjustjose/Geolosys/blob/1.20.1/LICENSE); [Create: стек](https://github.com/Creators-of-Create/Create/blob/mc1.21.1/dev/gradle.properties), [Create: лицензия](https://github.com/Creators-of-Create/Create/blob/mc1.21.1/dev/LICENSE.md), [Fabric-порт: версии](https://github.com/Fabricators-of-Create/Create/blob/mc1.20.1/fabric/dev/gradle/libs.versions.toml), [обсуждение 1.21.1](https://github.com/Fabricators-of-Create/Create/issues/1720); [VS2](https://github.com/ValkyrienSkies/Valkyrien-Skies-2/tree/1.20.1/main), [Eureka](https://github.com/ValkyrienSkies/Eureka/tree/1.20.1/main); [Physics Mod: выпуски](https://minecraftphysicsmod.com/download), [публичный репозиторий](https://github.com/haubna/PhysicsMod), [лицензия проекта](https://www.curseforge.com/minecraft/mc-mods/physics-mod).
+
+## Разбор конкретных решений
+
+В TFC [VeinFeature](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/1.21.x/src/main/java/net/dries007/tfc/world/feature/vein/VeinFeature.java) отделяет размещение руд от формы залежи и ограничивает изменения текущим чанком. [RockLayerSettings](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/1.21.x/src/main/java/net/dries007/tfc/world/settings/RockLayerSettings.java) описывает связи слоёв данными. Genesis использует собственный каталог материалов и наблюдения существующих выходов руды. К нему добавлены небольшие конечные залежи урана и нефти через стандартные ore features новых чанков; генерация геологических слоёв пока не реализована.
+
+В Create [KineticNetwork](https://github.com/Creators-of-Create/Create/blob/mc1.21.1/dev/src/main/java/com/simibubi/create/content/kinetics/KineticNetwork.java) считает доступную мощность и нагрузку; [KineticBlockEntity](https://github.com/Creators-of-Create/Create/blob/mc1.21.1/dev/src/main/java/com/simibubi/create/content/kinetics/base/KineticBlockEntity.java) останавливает рабочую скорость при перегрузке. [MillstoneBlockEntity](https://github.com/Creators-of-Create/Create/blob/mc1.21.1/dev/src/main/java/com/simibubi/create/content/kinetics/millstone/MillstoneBlockEntity.java) связывает прогресс обработки с вращением. В Genesis написан собственный целочисленный граф мощности: валы, передачи, несколько источников и суммарная нагрузка связанных станков. Рабочим назначением поселения остаётся одна лесопилка. RPM, направления вращения, передаточные числа и анимация не реализованы.
+
+Для будущего подключения готовой промышленности рассмотрен Tech Reborn: [настройки Fabric 1.21.1](https://github.com/TechReborn/TechReborn/blob/1.21.1/gradle.properties), [лицензия MIT](https://github.com/TechReborn/TechReborn/blob/1.21.1/LICENSE.md), [объявленные зависимости](https://github.com/TechReborn/TechReborn/blob/1.21.1/src/main/resources/fabric.mod.json). Его [RecipeCrafter](https://github.com/TechReborn/TechReborn/blob/1.21.1/RebornCore/src/main/java/reborncore/common/recipes/RecipeCrafter.java) проверяет энергию и вместимость выходов. Соответствие версии и загрузчика делает такой адаптер возможным по метаданным, но само по себе не доказывает совместимость во время игры. В текущем срезе независимый движок Genesis сохранён, сторонние зависимости не добавлены.
+
+В Eureka [EurekaShipControl](https://github.com/ValkyrienSkies/Eureka/blob/1.20.1/main/common/src/main/kotlin/org/valkyrienskies/eureka/ship/EurekaShipControl.kt) применяет силы и моменты с учётом массы, инерции и плавучести. TFC использует [области поддержки](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/1.21.x/src/main/java/net/dries007/tfc/util/data/Support.java) и [правила локального обвала](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/1.21.x/src/main/java/net/dries007/tfc/common/recipes/CollapseRecipe.java). Для Genesis выбраны собственные ограниченные графы опор и массы. Контролируемое перемещение неустойчивого блока записывается в журнал, не создаёт падающие сущности и действует только в явно выбранной зоне.
+
+## Что включено
+
+Все новые классы Genesis написаны самостоятельно; чужие исходники и ассеты не скопированы, новых внешних зависимостей нет. Общие идеи алгоритмов не означают перенос возможностей целого мода. Изучение закрытого бинарного кода и его декомпиляция не выполнялись. Источники и дата исследования выше относятся к первоначальному выборочному разбору; дальнейшая реализация Genesis не является повторной проверкой новых выпусков этих модов.
+
+Собственная реализация включает:
+
+- [Поверхностную разведку, карьер и опоры](ENGINEERING.md), [инструменты до железных и пакетную выплавку](SMELTING.md).
+- [Механическую сеть](MECHANICAL_NETWORK.md) с общими источниками, передачами, нагрузкой станков и остановкой при разрыве или перегрузке.
+- [Промышленность](INDUSTRY.md): нефть и уран в новых чанках, генератор, проводку, электропечь, насос, переработку, точный перенос конвейером и ключ. Восемь рецептов обработки и восемь рецептов крафта работают без установки изученных модов.
+- [Массу и локальные обрушения](PHYSICS.md) с сохранением количества блоков в явно выбранной зоне.
+- [Бюджеты и измерения](PERFORMANCE.md): поиск по частям, ограниченные очереди, профили нагрузки и диагностику времени.
+
+Дальнейшие задачи — самостоятельное снабжение и строительство производственных линий жителями, геологические слои, сплавы и температура, расчёт оборотов и передаточных чисел, дополнительные модели повреждения и оплачиваемый разбор. Урановый слиток не включает реакторную цепочку, локальные обрушения не моделируют движение целого здания. Совместимость с внешними промышленными модами и устойчивость на слабом оборудовании потребуют отдельных проверок. Исходный мастер-план не изменён.

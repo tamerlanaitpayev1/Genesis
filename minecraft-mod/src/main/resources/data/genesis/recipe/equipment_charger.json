@@ -1,0 +1,28 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:machine_frame"
+                        },
+                        {
+                            "item":  "genesis:circuit"
+                        },
+                        {
+                            "item":  "genesis:circuit"
+                        },
+                        {
+                            "item":  "genesis:copper_wire"
+                        },
+                        {
+                            "item":  "genesis:copper_wire"
+                        },
+                        {
+                            "item":  "genesis:battery"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:equipment_charger",
+                   "count":  1
+               }
+}

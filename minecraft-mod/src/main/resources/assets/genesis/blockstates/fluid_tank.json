@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"genesis:block/fluid_tank","y":0},"facing=east":{"model":"genesis:block/fluid_tank","y":90},"facing=south":{"model":"genesis:block/fluid_tank","y":180},"facing=west":{"model":"genesis:block/fluid_tank","y":270}}}

@@ -1,0 +1,25 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:circuit"
+                        },
+                        {
+                            "item":  "genesis:circuit"
+                        },
+                        {
+                            "item":  "genesis:iron_plate"
+                        },
+                        {
+                            "item":  "genesis:iron_plate"
+                        },
+                        {
+                            "item":  "minecraft:quartz"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:signal_reader",
+                   "count":  1
+               }
+}

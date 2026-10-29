@@ -7,6 +7,7 @@ import dev.genesis.core.Simulation;
 import dev.genesis.core.WorldState;
 import dev.genesis.core.WorldState.AgentState;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
@@ -21,6 +22,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class StateStoreTest {
     @TempDir Path directory;
+
+    @AfterEach
+    void removeTemporaryFiles() throws IOException { TestTempDirectoryCleanup.delete(directory); }
 
     @Test
     void resumedSimulationExactlyMatchesContinuousRunIncludingHistoryAndAccounting() throws IOException {

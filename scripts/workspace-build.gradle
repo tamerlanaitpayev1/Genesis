@@ -1,0 +1,5 @@
+// Optional isolated outputs for restricted local runs. Existing build results stay intact.
+gradle.beforeProject { project ->
+    project.layout.buildDirectory.set(new File(project.rootDir,
+            'runs/workspace-build/' + (project.path == ':' ? 'root' : project.path.substring(1).replace(':', '/'))))
+}

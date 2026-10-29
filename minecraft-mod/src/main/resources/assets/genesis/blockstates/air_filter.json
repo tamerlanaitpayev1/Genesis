@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"genesis:block/air_filter","y":0},"facing=east":{"model":"genesis:block/air_filter","y":90},"facing=south":{"model":"genesis:block/air_filter","y":180},"facing=west":{"model":"genesis:block/air_filter","y":270}}}

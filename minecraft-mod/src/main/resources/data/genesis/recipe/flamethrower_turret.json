@@ -1,0 +1,28 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:fluid_tank"
+                        },
+                        {
+                            "item":  "genesis:pipe"
+                        },
+                        {
+                            "item":  "genesis:pipe"
+                        },
+                        {
+                            "item":  "genesis:gun_turret"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:flamethrower_turret",
+                   "count":  1
+               }
+}

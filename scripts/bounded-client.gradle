@@ -1,0 +1,12 @@
+// Ordinary player launcher: keep Loom's existing run directory and saved worlds.
+// Gradle itself is bounded separately by gradle-local.cmd. No downloads or settings changes.
+gradle.beforeProject { p ->
+    if (p.path == ':minecraft-mod') {
+        p.afterEvaluate {
+            p.tasks.named('runClient') {
+                maxHeapSize = '1536m'
+                jvmArgs '-XX:ActiveProcessorCount=2'
+            }
+        }
+    }
+}

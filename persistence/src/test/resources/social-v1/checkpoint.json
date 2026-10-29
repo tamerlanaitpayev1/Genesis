@@ -1,0 +1,590 @@
+{
+  "format": "genesis-social-experiment",
+  "schemaVersion": 1,
+  "state": {
+    "schemaVersion": 1,
+    "seed": 1,
+    "tick": 0,
+    "randomState": 4597363874025009909,
+    "nextEventId": 1,
+    "nextInteractionId": 1,
+    "condition": "ABUNDANT",
+    "memoryEnabled": true,
+    "residents": [
+      {
+        "id": 0,
+        "position": {
+          "x": 8,
+          "z": 10
+        },
+        "hunger": 0.2,
+        "thirst": 0.2,
+        "fatigue": 0.1,
+        "health": 1.0,
+        "inventory": {
+          "food": 0,
+          "water": 0
+        },
+        "memory": {
+          "ownerId": 0,
+          "nextSequence": 1,
+          "lastDirectEventId": -1,
+          "entries": []
+        },
+        "knowledge": {
+          "claims": []
+        },
+        "relationships": {
+          "relationships": {}
+        },
+        "beliefs": {
+          "beliefs": {
+            "COOPERATION": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            },
+            "EXCHANGE_BENEFIT": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            }
+          }
+        },
+        "reflection": {
+          "lastSequence": 0,
+          "lastVerifiedEventId": -1
+        },
+        "knownPatches": [],
+        "nextSocialTick": 0,
+        "lastAction": "UNASSIGNED"
+      },
+      {
+        "id": 1,
+        "position": {
+          "x": 7,
+          "z": 5
+        },
+        "hunger": 0.2,
+        "thirst": 0.2,
+        "fatigue": 0.1,
+        "health": 1.0,
+        "inventory": {
+          "food": 0,
+          "water": 0
+        },
+        "memory": {
+          "ownerId": 1,
+          "nextSequence": 1,
+          "lastDirectEventId": -1,
+          "entries": []
+        },
+        "knowledge": {
+          "claims": []
+        },
+        "relationships": {
+          "relationships": {}
+        },
+        "beliefs": {
+          "beliefs": {
+            "COOPERATION": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            },
+            "EXCHANGE_BENEFIT": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            }
+          }
+        },
+        "reflection": {
+          "lastSequence": 0,
+          "lastVerifiedEventId": -1
+        },
+        "knownPatches": [],
+        "nextSocialTick": 0,
+        "lastAction": "UNASSIGNED"
+      },
+      {
+        "id": 2,
+        "position": {
+          "x": 9,
+          "z": 5
+        },
+        "hunger": 0.2,
+        "thirst": 0.2,
+        "fatigue": 0.1,
+        "health": 1.0,
+        "inventory": {
+          "food": 0,
+          "water": 0
+        },
+        "memory": {
+          "ownerId": 2,
+          "nextSequence": 1,
+          "lastDirectEventId": -1,
+          "entries": []
+        },
+        "knowledge": {
+          "claims": []
+        },
+        "relationships": {
+          "relationships": {}
+        },
+        "beliefs": {
+          "beliefs": {
+            "COOPERATION": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            },
+            "EXCHANGE_BENEFIT": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            }
+          }
+        },
+        "reflection": {
+          "lastSequence": 0,
+          "lastVerifiedEventId": -1
+        },
+        "knownPatches": [],
+        "nextSocialTick": 0,
+        "lastAction": "UNASSIGNED"
+      },
+      {
+        "id": 3,
+        "position": {
+          "x": 8,
+          "z": 7
+        },
+        "hunger": 0.2,
+        "thirst": 0.2,
+        "fatigue": 0.1,
+        "health": 1.0,
+        "inventory": {
+          "food": 0,
+          "water": 0
+        },
+        "memory": {
+          "ownerId": 3,
+          "nextSequence": 1,
+          "lastDirectEventId": -1,
+          "entries": []
+        },
+        "knowledge": {
+          "claims": []
+        },
+        "relationships": {
+          "relationships": {}
+        },
+        "beliefs": {
+          "beliefs": {
+            "COOPERATION": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            },
+            "EXCHANGE_BENEFIT": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            }
+          }
+        },
+        "reflection": {
+          "lastSequence": 0,
+          "lastVerifiedEventId": -1
+        },
+        "knownPatches": [],
+        "nextSocialTick": 0,
+        "lastAction": "UNASSIGNED"
+      },
+      {
+        "id": 4,
+        "position": {
+          "x": 8,
+          "z": 6
+        },
+        "hunger": 0.2,
+        "thirst": 0.2,
+        "fatigue": 0.1,
+        "health": 1.0,
+        "inventory": {
+          "food": 0,
+          "water": 0
+        },
+        "memory": {
+          "ownerId": 4,
+          "nextSequence": 1,
+          "lastDirectEventId": -1,
+          "entries": []
+        },
+        "knowledge": {
+          "claims": []
+        },
+        "relationships": {
+          "relationships": {}
+        },
+        "beliefs": {
+          "beliefs": {
+            "COOPERATION": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            },
+            "EXCHANGE_BENEFIT": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            }
+          }
+        },
+        "reflection": {
+          "lastSequence": 0,
+          "lastVerifiedEventId": -1
+        },
+        "knownPatches": [],
+        "nextSocialTick": 0,
+        "lastAction": "UNASSIGNED"
+      },
+      {
+        "id": 5,
+        "position": {
+          "x": 6,
+          "z": 10
+        },
+        "hunger": 0.2,
+        "thirst": 0.2,
+        "fatigue": 0.1,
+        "health": 1.0,
+        "inventory": {
+          "food": 0,
+          "water": 0
+        },
+        "memory": {
+          "ownerId": 5,
+          "nextSequence": 1,
+          "lastDirectEventId": -1,
+          "entries": []
+        },
+        "knowledge": {
+          "claims": []
+        },
+        "relationships": {
+          "relationships": {}
+        },
+        "beliefs": {
+          "beliefs": {
+            "COOPERATION": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            },
+            "EXCHANGE_BENEFIT": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            }
+          }
+        },
+        "reflection": {
+          "lastSequence": 0,
+          "lastVerifiedEventId": -1
+        },
+        "knownPatches": [],
+        "nextSocialTick": 0,
+        "lastAction": "UNASSIGNED"
+      },
+      {
+        "id": 6,
+        "position": {
+          "x": 6,
+          "z": 7
+        },
+        "hunger": 0.2,
+        "thirst": 0.2,
+        "fatigue": 0.1,
+        "health": 1.0,
+        "inventory": {
+          "food": 0,
+          "water": 0
+        },
+        "memory": {
+          "ownerId": 6,
+          "nextSequence": 1,
+          "lastDirectEventId": -1,
+          "entries": []
+        },
+        "knowledge": {
+          "claims": []
+        },
+        "relationships": {
+          "relationships": {}
+        },
+        "beliefs": {
+          "beliefs": {
+            "COOPERATION": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            },
+            "EXCHANGE_BENEFIT": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            }
+          }
+        },
+        "reflection": {
+          "lastSequence": 0,
+          "lastVerifiedEventId": -1
+        },
+        "knownPatches": [],
+        "nextSocialTick": 0,
+        "lastAction": "UNASSIGNED"
+      },
+      {
+        "id": 7,
+        "position": {
+          "x": 9,
+          "z": 5
+        },
+        "hunger": 0.2,
+        "thirst": 0.2,
+        "fatigue": 0.1,
+        "health": 1.0,
+        "inventory": {
+          "food": 0,
+          "water": 0
+        },
+        "memory": {
+          "ownerId": 7,
+          "nextSequence": 1,
+          "lastDirectEventId": -1,
+          "entries": []
+        },
+        "knowledge": {
+          "claims": []
+        },
+        "relationships": {
+          "relationships": {}
+        },
+        "beliefs": {
+          "beliefs": {
+            "COOPERATION": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            },
+            "EXCHANGE_BENEFIT": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            }
+          }
+        },
+        "reflection": {
+          "lastSequence": 0,
+          "lastVerifiedEventId": -1
+        },
+        "knownPatches": [],
+        "nextSocialTick": 0,
+        "lastAction": "UNASSIGNED"
+      },
+      {
+        "id": 8,
+        "position": {
+          "x": 6,
+          "z": 7
+        },
+        "hunger": 0.2,
+        "thirst": 0.2,
+        "fatigue": 0.1,
+        "health": 1.0,
+        "inventory": {
+          "food": 0,
+          "water": 0
+        },
+        "memory": {
+          "ownerId": 8,
+          "nextSequence": 1,
+          "lastDirectEventId": -1,
+          "entries": []
+        },
+        "knowledge": {
+          "claims": []
+        },
+        "relationships": {
+          "relationships": {}
+        },
+        "beliefs": {
+          "beliefs": {
+            "COOPERATION": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            },
+            "EXCHANGE_BENEFIT": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            }
+          }
+        },
+        "reflection": {
+          "lastSequence": 0,
+          "lastVerifiedEventId": -1
+        },
+        "knownPatches": [],
+        "nextSocialTick": 0,
+        "lastAction": "UNASSIGNED"
+      },
+      {
+        "id": 9,
+        "position": {
+          "x": 8,
+          "z": 7
+        },
+        "hunger": 0.2,
+        "thirst": 0.2,
+        "fatigue": 0.1,
+        "health": 1.0,
+        "inventory": {
+          "food": 0,
+          "water": 0
+        },
+        "memory": {
+          "ownerId": 9,
+          "nextSequence": 1,
+          "lastDirectEventId": -1,
+          "entries": []
+        },
+        "knowledge": {
+          "claims": []
+        },
+        "relationships": {
+          "relationships": {}
+        },
+        "beliefs": {
+          "beliefs": {
+            "COOPERATION": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            },
+            "EXCHANGE_BENEFIT": {
+              "positiveEvidence": 0.0,
+              "negativeEvidence": 0.0,
+              "updatedAt": 0
+            }
+          }
+        },
+        "reflection": {
+          "lastSequence": 0,
+          "lastVerifiedEventId": -1
+        },
+        "knownPatches": [],
+        "nextSocialTick": 0,
+        "lastAction": "UNASSIGNED"
+      }
+    ],
+    "patches": [
+      {
+        "id": 0,
+        "resource": "FOOD",
+        "position": {
+          "x": 5,
+          "z": 5
+        },
+        "remaining": 160
+      },
+      {
+        "id": 1,
+        "resource": "FOOD",
+        "position": {
+          "x": 4,
+          "z": 11
+        },
+        "remaining": 160
+      },
+      {
+        "id": 2,
+        "resource": "FOOD",
+        "position": {
+          "x": 9,
+          "z": 5
+        },
+        "remaining": 160
+      },
+      {
+        "id": 3,
+        "resource": "FOOD",
+        "position": {
+          "x": 11,
+          "z": 9
+        },
+        "remaining": 160
+      },
+      {
+        "id": 4,
+        "resource": "WATER",
+        "position": {
+          "x": 3,
+          "z": 10
+        },
+        "remaining": 160
+      },
+      {
+        "id": 5,
+        "resource": "WATER",
+        "position": {
+          "x": 5,
+          "z": 4
+        },
+        "remaining": 160
+      },
+      {
+        "id": 6,
+        "resource": "WATER",
+        "position": {
+          "x": 11,
+          "z": 11
+        },
+        "remaining": 160
+      },
+      {
+        "id": 7,
+        "resource": "WATER",
+        "position": {
+          "x": 12,
+          "z": 6
+        },
+        "remaining": 160
+      }
+    ],
+    "ledger": {
+      "initialFood": 640,
+      "initialWater": 640,
+      "foodHarvested": 0,
+      "waterHarvested": 0,
+      "foodConsumed": 0,
+      "waterConsumed": 0
+    },
+    "metrics": {
+      "moves": 0,
+      "gathers": 0,
+      "consumptions": 0,
+      "requests": 0,
+      "offers": 0,
+      "trades": 0,
+      "gifts": 0,
+      "refusals": 0,
+      "invalidActions": 0
+    },
+    "events": []
+  }
+}

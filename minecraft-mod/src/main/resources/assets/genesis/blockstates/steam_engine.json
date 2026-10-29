@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"genesis:block/steam_engine","y":0},"facing=east":{"model":"genesis:block/steam_engine","y":90},"facing=south":{"model":"genesis:block/steam_engine","y":180},"facing=west":{"model":"genesis:block/steam_engine","y":270}}}

@@ -1,11 +1,13 @@
 package dev.genesis.core;
 
 import dev.genesis.core.WorldState.*;
+import dev.genesis.core.ai.DecisionPolicy;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -25,6 +27,8 @@ public final class Simulation {
     private static final int FARM_LABOR = 6;
 
     private final long seed;
+    private final DecisionPolicy policy;
+    private final DecisionPolicy.Observer observer;
     private long tick;
     private long nextEventId;
     private final int width;
@@ -54,7 +58,9 @@ public final class Simulation {
     private long waterConsumed;
     private long waterUsedForFarming;
 
-    private Simulation(WorldState state) {
+    private Simulation(WorldState state, DecisionPolicy policy, DecisionPolicy.Observer observer) {
+        this.policy = policy;
+        this.observer = observer;
         seed = state.seed();
         tick = state.tick();
         nextEventId = state.nextEventId();
@@ -91,6 +97,11 @@ public final class Simulation {
 
     /** Create residents with individual starting needs, no jobs, and no buildings. */
     public static Simulation create(long seed, int population) {
+        return create(seed, population, null, null);
+    }
+
+    /** Optional experimental work selector and recorder; default gameplay remains rule-based. */
+    public static Simulation create(long seed, int population, DecisionPolicy policy, DecisionPolicy.Observer observer) {
         require(population > 0 && population <= 100, "population must be between 1 and 100");
         Random random = new Random(seed); // Randomness is confined to world creation.
         Position center = new Position(12, 12);
@@ -121,13 +132,18 @@ public final class Simulation {
                 0, 0, 0, 0, 0, 0, 0, 0),
                 List.of(new HistoryEvent(1, 0, "SETTLEMENT_FOUNDED", "",
                         population + " residents arrived with no buildings or assigned professions")));
-        return restore(state);
+        return restore(state, policy, observer);
     }
 
     /** Validate all references, progress and conservation equations before accepting a snapshot. */
     public static Simulation restore(WorldState state) {
+        return restore(state, null, null);
+    }
+
+    /** Policy/recorder are external configuration; a snapshot alone always restores the rules. */
+    public static Simulation restore(WorldState state, DecisionPolicy policy, DecisionPolicy.Observer observer) {
         validate(Objects.requireNonNull(state, "state"));
-        return new Simulation(state);
+        return new Simulation(state, policy, observer);
     }
 
     /** A deep immutable snapshot. Mutating the engine never changes an earlier snapshot. */
@@ -211,6 +227,10 @@ public final class Simulation {
         } else if (agent.fatigue >= 65) {
             assign(agent, Task.REST, settlementId, "Rest to recover energy");
         } else {
+            if (policy != null || observer != null) {
+                chooseObservedWork(agent);
+                return;
+            }
             int population = (int) agents.stream().filter(other -> other.health > 0).count();
             int desiredWood = nextBuildingType() == null ? 12 : nextBuildingType().woodCost() + 4;
             if (projected(Resource.WOOD) < desiredWood
@@ -225,6 +245,65 @@ public final class Simulation {
                 assign(agent, Task.REST, settlementId, "Supplies are sufficient; recover while watching needs");
             }
         }
+    }
+
+    private record WorkCandidate(Task task, String targetId, String reason) { }
+
+    /** Pure proposals first: collecting alternatives must never assign a task or spend resources. */
+    private void chooseObservedWork(Agent agent) {
+        int population = (int) agents.stream().filter(other -> other.health > 0).count();
+        int desiredWood = nextBuildingType() == null ? 12 : nextBuildingType().woodCost() + 4;
+        int reserve = Math.max(12, population * 3);
+        long projectedWood = projected(Resource.WOOD), projectedFood = projected(Resource.FOOD), projectedWater = projected(Resource.WATER);
+        var candidates = new EnumMap<Task, WorkCandidate>(Task.class);
+        Node woodNode = nearestNode(agent, Resource.WOOD), waterNode = nearestNode(agent, Resource.WATER), foodNode = nearestNode(agent, Resource.FOOD);
+        if (woodNode != null) candidates.put(Task.GATHER_WOOD, new WorkCandidate(Task.GATHER_WOOD, woodNode.id, "Construction and repair reserve needs wood"));
+        if (waterNode != null) candidates.put(Task.FETCH_WATER, new WorkCandidate(Task.FETCH_WATER, waterNode.id, "Drinking and farming reserve needs water"));
+        String foodReason = "Food reserve is below the settlement target";
+        if (foodNode != null) candidates.put(Task.GATHER_FOOD, new WorkCandidate(Task.GATHER_FOOD, foodNode.id, foodReason + "; forage finite edible plants"));
+        BuildingState farm = buildings.stream().filter(building -> building.type() == BuildingType.FARM).findFirst().orElse(null);
+        boolean farmReachable = farm != null && route(agent.position, farm.position()) != null;
+        if (farmReachable && water > 0) candidates.put(Task.PRODUCE_FOOD,
+                new WorkCandidate(Task.PRODUCE_FOOD, farm.id(), foodReason + "; cultivate using water and labor"));
+        if (project != null) candidates.put(Task.BUILD, new WorkCandidate(Task.BUILD, project.id, "Contribute labor to the funded " + project.type));
+        candidates.put(Task.REST, new WorkCandidate(Task.REST, settlementId, "Supplies are sufficient; recover while watching needs"));
+
+        WorkCandidate teacher = projectedWood < desiredWood ? candidates.get(Task.GATHER_WOOD) : null;
+        if (teacher == null && projectedWater < reserve) teacher = candidates.get(Task.FETCH_WATER);
+        if (teacher == null && projectedFood < reserve) {
+            if (farmReachable && water > 0) teacher = candidates.get(Task.PRODUCE_FOOD);
+            else if (farmReachable && waterNode != null) teacher = new WorkCandidate(Task.FETCH_WATER, waterNode.id, foodReason + "; farming needs water first");
+            else teacher = candidates.get(Task.GATHER_FOOD);
+        }
+        if (teacher == null) teacher = candidates.get(project == null ? Task.REST : Task.BUILD);
+        // A food prerequisite can use the same water action with a different rule explanation.
+        candidates.put(teacher.task(), teacher);
+        int housing = buildings.stream().mapToInt(building -> building.type().capacity()).sum();
+        var observation = new DecisionPolicy.Observation(tick, agent.id, List.of(
+                ratio(agent.hunger, 100), ratio(agent.thirst, 100), ratio(agent.fatigue, 100), ratio(agent.health, 100),
+                ratio(wood, desiredWood), ratio(food, reserve), ratio(water, reserve),
+                ratio(projectedWood, desiredWood), ratio(projectedFood, reserve), ratio(projectedWater, reserve),
+                ratio(population, 100), project == null ? 0.0 : 1.0,
+                project == null ? 0.0 : ratio(project.type.laborCost() - project.labor, project.type.laborCost()),
+                ratio(housing, population), farmReachable ? 1.0 : 0.0, farmReachable && water > 0 ? 1.0 : 0.0), candidates.keySet());
+        Task selected = teacher.task();
+        boolean fallback = false;
+        if (policy != null) {
+            try {
+                Task proposed = policy.choose(observation);
+                if (proposed != null && candidates.containsKey(proposed)) selected = proposed;
+                else fallback = true;
+            } catch (RuntimeException ignored) { fallback = true; }
+        }
+        if (observer != null) observer.observe(new DecisionPolicy.Decision(observation, teacher.task(), selected, fallback));
+        WorkCandidate choice = candidates.get(selected);
+        String reason = selected == teacher.task() ? teacher.reason()
+                : "Policy selected " + selected + " (rule recommendation: " + teacher.task() + ")";
+        assign(agent, choice.task(), choice.targetId(), reason);
+    }
+
+    private static double ratio(double amount, double target) {
+        return Math.max(0, Math.min(1, amount / Math.max(1, target)));
     }
 
     private boolean chooseFoodTask(Agent agent, String reason) {
@@ -255,6 +334,18 @@ public final class Simulation {
     }
 
     private boolean assignNearest(Agent agent, Resource resource, String reason) {
+        Node nearest = nearestNode(agent, resource);
+        if (nearest == null) return false;
+        Task task = switch (resource) {
+            case WOOD -> Task.GATHER_WOOD;
+            case FOOD -> Task.GATHER_FOOD;
+            case WATER -> Task.FETCH_WATER;
+        };
+        assign(agent, task, nearest.id, reason);
+        return true;
+    }
+
+    private Node nearestNode(Agent agent, Resource resource) {
         Node nearest = null;
         int distance = Integer.MAX_VALUE;
         for (Node node : nodes) {
@@ -265,14 +356,7 @@ public final class Simulation {
                 nearest = node;
             }
         }
-        if (nearest == null) return false;
-        Task task = switch (resource) {
-            case WOOD -> Task.GATHER_WOOD;
-            case FOOD -> Task.GATHER_FOOD;
-            case WATER -> Task.FETCH_WATER;
-        };
-        assign(agent, task, nearest.id, reason);
-        return true;
+        return nearest;
     }
 
     private void assign(Agent agent, Task task, String targetId, String reason) {

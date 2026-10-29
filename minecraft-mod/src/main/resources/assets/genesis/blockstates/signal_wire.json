@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"genesis:block/signal_wire","y":0},"facing=east":{"model":"genesis:block/signal_wire","y":90},"facing=south":{"model":"genesis:block/signal_wire","y":180},"facing=west":{"model":"genesis:block/signal_wire","y":270}}}

@@ -10,3 +10,225 @@ dependencies {
 application {
     mainClass = 'dev.genesis.cli.GenesisCli'
 }
+
+tasks.register('aiExperiment', JavaExec) {
+    group = 'application'
+    description = 'Run the bounded CPU imitation-learning experiment (no cloud or downloads).'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.ai.AiExperiment'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '512m'
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    // Separate properties preserve paths and flags through the Windows .cmd/PowerShell launcher.
+    [aiTicks: '--ticks', aiEvalTicks: '--eval-ticks', aiEpochs: '--epochs',
+     aiMaxSamples: '--max-samples', aiLearningRate: '--learning-rate',
+     aiTrainSeeds: '--train-seeds', aiHoldoutSeeds: '--holdout-seeds', aiOutput: '--out'].each { key, flag ->
+        def value = providers.gradleProperty(key)
+        if (value.isPresent()) args flag, value.get()
+    }
+}
+
+tasks.register('physicalAgentTraining', JavaExec) {
+    group = 'application'
+    description = 'Bounded synthetic CPU pretraining for local physical AGENT observations; no cloud or old headless weights.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.ai.PhysicalAgentTraining'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '512m'
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    [physicalAgentOutput: '--out', physicalAgentEpochs: '--epochs',
+     physicalAgentTrainSeeds: '--train-seeds', physicalAgentHoldoutSeeds: '--holdout-seeds',
+     physicalAgentTimeoutSeconds: '--timeout-seconds'].each { key, flag ->
+        def value = providers.gradleProperty(key)
+        if (value.isPresent()) args flag, value.get()
+    }
+}
+
+tasks.register('physicalAgentTrainingV2', JavaExec) {
+    group = 'application'
+    description = 'Bounded synthetic equipment/mineral model fitting; new v2 weights, no cloud or RL claim.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.ai.PhysicalAgentTrainingV2'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '512m'
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    [physicalAgentV2Output: '--out', physicalAgentV2Epochs: '--epochs',
+     physicalAgentV2TrainSeeds: '--train-seeds', physicalAgentV2HoldoutSeeds: '--holdout-seeds',
+     physicalAgentV2TimeoutSeconds: '--timeout-seconds'].each { key, flag ->
+        def value = providers.gradleProperty(key)
+        if (value.isPresent()) args flag, value.get()
+    }
+}
+
+tasks.register('physicalAgentSupplyTrainingV3', JavaExec) {
+    group = 'application'
+    description = 'One fixed corrected-step-world residual experiment; validation before reserved test, never installs a model.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.ai.PhysicalAgentSupplyTrainingV3'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '256m'
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    timeout.set(java.time.Duration.ofMinutes(4))
+    [supplyV3Output: '--out', supplyV3WorldRevision: '--world-revision', supplyV3ExpectedSensorHash: '--expected-sensor-hash',
+     supplyV3ExpectedWorldHash: '--expected-world-hash', supplyV3TimeoutSeconds: '--timeout-seconds', supplyV3Baseline: '--v2'].each { key, flag ->
+        def value = providers.gradleProperty(key)
+        if (value.isPresent()) args flag, value.get()
+    }
+}
+
+tasks.register('physicalAgentGeometryProbeV3', JavaExec) {
+    group = 'application'
+    description = 'Bounded comparison on already inspected worlds: frozen V2 versus zero-shot V3, no training or promotion.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.ai.PhysicalAgentGeometryProbeV3'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '256m'
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    timeout.set(java.time.Duration.ofMinutes(4))
+    [geometryV3Output: '--out', geometryV3TimeoutSeconds: '--timeout-seconds', geometryV3Baseline: '--v2',
+     geometryV3WorldRevision: '--world-revision', geometryV3ExpectedSensorContract: '--expected-sensor-contract',
+     geometryV3ExpectedSensorHash: '--expected-sensor-hash'].each { key, flag ->
+        def value = providers.gradleProperty(key)
+        if (value.isPresent()) args flag, value.get()
+    }
+}
+
+tasks.register('physicalAgentResidualTrainingV3', JavaExec) {
+    group = 'application'
+    description = 'Separate bounded warm-start residual V3 experiment with zero-shot arm and explicit outcome traces; never packages a model.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.ai.PhysicalAgentResidualTrainingV3'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '256m'
+    timeout.set(java.time.Duration.ofMinutes(4))
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    [physicalResidualV3Output: '--out', physicalResidualV3Rounds: '--rounds', physicalResidualV3TrainSeeds: '--train-seeds',
+     physicalResidualV3ValidationSeeds: '--validation-seeds', physicalResidualV3TestSeeds: '--test-seeds',
+     physicalResidualV3Steps: '--steps', physicalResidualV3TimeoutSeconds: '--timeout-seconds', physicalResidualV3Baseline: '--v2'].each { key, flag ->
+        def value = providers.gradleProperty(key)
+        if (value.isPresent()) args flag, value.get()
+    }
+}
+
+tasks.register('physicalAgentTrainingV3', JavaExec) {
+    group = 'application'
+    description = 'Bounded synthetic partial-sensor V3 trajectory fitting; no automatic model promotion or native evidence claim.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.ai.PhysicalAgentTrainingV3'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '256m'
+    timeout.set(java.time.Duration.ofMinutes(4))
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    [physicalAgentV3Output: '--out', physicalAgentV3Epochs: '--epochs', physicalAgentV3Rounds: '--rounds',
+     physicalAgentV3TrainSeeds: '--train-seeds', physicalAgentV3HoldoutSeeds: '--holdout-seeds',
+     physicalAgentV3Steps: '--steps', physicalAgentV3TimeoutSeconds: '--timeout-seconds', physicalAgentV3Baseline: '--v2'].each { key, flag ->
+        def value = providers.gradleProperty(key)
+        if (value.isPresent()) args flag, value.get()
+    }
+}
+
+tasks.register('socialExperiment', JavaExec) {
+    group = 'application'
+    description = 'Compare bounded ten-stranger social experiments with and without remembered experience.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.social.SocialExperiment'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '512m'
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    [socialTicks: '--ticks', socialSeeds: '--seeds', socialOutput: '--out', socialForagingPolicy: '--foraging-policy'].each { key, flag ->
+        def value = providers.gradleProperty(key)
+        if (value.isPresent()) args flag, value.get()
+    }
+}
+
+tasks.register('environmentExperiment', JavaExec) {
+    group = 'application'
+    description = 'Run paired regional rainfall, food, health and migration experiments.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.environment.EnvironmentExperiment'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '512m'
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    [environmentTicks: '--ticks', environmentSeeds: '--seeds', environmentOutput: '--out'].each { key, flag ->
+        def value = providers.gradleProperty(key)
+        if (value.isPresent()) args flag, value.get()
+    }
+}
+
+tasks.register('personhoodExperiment', JavaExec) {
+    group = 'application'
+    description = 'Run bounded controlled biology, family eligibility, autonomy and speech examples.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.social.PersonhoodExperiment'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '512m'
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    def output = providers.gradleProperty('personhoodOutput')
+    if (output.isPresent()) args '--out', output.get()
+}
+
+tasks.register('lifecycleExperiment', JavaExec) {
+    group = 'application'
+    description = 'Run bounded, explicit family plans and autonomous care in the shared social state.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.social.LifecycleExperiment'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '512m'
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    [lifecycleSeeds: '--seeds', lifecycleOutput: '--out'].each { key, flag ->
+        def value = providers.gradleProperty(key)
+        if (value.isPresent()) args flag, value.get()
+    }
+}
+
+tasks.register('trial', JavaExec) {
+    group = 'application'
+    description = 'Run one integrated, checkpointed settlement with renewable resources and autonomous family decisions.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.social.SettlementTrial'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '512m'
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    [trialTicks: '--ticks', trialSeed: '--seed', trialRegime: '--regime', trialOutput: '--out',
+     trialResume: '--resume', trialCheckpointEvery: '--checkpoint-every', trialPaceMs: '--pace-ms'].each { key, flag ->
+        def value = providers.gradleProperty(key)
+        if (value.isPresent()) args flag, value.get()
+    }
+}
+
+// Export the actual offline runtime after compiling it. The Python readiness runner
+// uses this manifest instead of guessing a Gradle cache or an old validation path.
+tasks.register('readinessRuntime') {
+    group = 'verification'
+    description = 'Compile and export a hashed local runtime for the bounded readiness matrix.'
+    dependsOn tasks.named('classes'), project(':persistence').tasks.named('classes'), project(':simulation-core').tasks.named('classes')
+    dependsOn sourceSets.main.runtimeClasspath
+    doLast {
+        def targetProperty = providers.gradleProperty('readinessRuntimeFile')
+        if (!targetProperty.isPresent()) throw new GradleException('Specify -PreadinessRuntimeFile=<new project-local file>')
+        def destination = rootProject.file(targetProperty.get()).toPath().toAbsolutePath().normalize()
+        def workspace = rootProject.projectDir.toPath().toRealPath()
+        if (!destination.startsWith(workspace.resolve('runs')) || java.nio.file.Files.exists(destination))
+            throw new GradleException('Runtime manifest must be a new file inside project/runs')
+        java.nio.file.Files.createDirectories(destination.parent)
+        if (!destination.parent.toRealPath().startsWith(workspace.resolve('runs')))
+            throw new GradleException('Runtime manifest parent resolves outside project/runs')
+        def digest = { file -> java.security.MessageDigest.getInstance('SHA-256').digest(file.bytes).encodeHex().toString() }
+        def relative = { file -> workspace.relativize(file.toPath().toAbsolutePath().normalize()).toString().replace('\\', '/') }
+        def sources = new TreeMap<String, String>()
+        [project(':simulation-core'), project(':persistence'), project(':experiments')].each { module ->
+            module.fileTree('src/main').files.findAll { it.isFile() }.sort().each { file -> sources[relative(file)] = digest(file) }
+        }
+        def runtimeFiles = new TreeMap<String, String>()
+        def classpath = sourceSets.main.runtimeClasspath.files.findAll { it.exists() }.sort()
+        classpath.each { entry ->
+            if (!entry.toPath().toRealPath().startsWith(workspace)) throw new GradleException('Runtime entry is outside the workspace: ' + entry)
+            if (entry.isDirectory()) fileTree(entry).files.findAll { it.isFile() }.sort().each { file -> runtimeFiles[relative(file)] = digest(file) }
+            else runtimeFiles[relative(entry)] = digest(entry)
+        }
+        def manifest = [format: 'genesis-readiness-runtime-v1', classpath: classpath.collect(relative), source_sha256: sources, runtime_sha256: runtimeFiles]
+        java.nio.file.Files.writeString(destination, groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n',
+                java.nio.charset.StandardCharsets.UTF_8, java.nio.file.StandardOpenOption.CREATE_NEW)
+        println 'Readiness runtime: ' + destination
+    }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:machine_frame"
+    },
+    {
+      "item": "genesis:steel_plate"
+    },
+    {
+      "item": "genesis:steel_plate"
+    },
+    {
+      "item": "minecraft:piston"
+    },
+    {
+      "item": "genesis:circuit"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "genesis:compressor"
+  }
+}

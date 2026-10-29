@@ -1,0 +1,25 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:advanced_circuit"
+                        },
+                        {
+                            "item":  "genesis:advanced_circuit"
+                        },
+                        {
+                            "item":  "minecraft:redstone"
+                        },
+                        {
+                            "item":  "minecraft:redstone"
+                        },
+                        {
+                            "item":  "minecraft:glass"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:night_vision_module",
+                   "count":  1
+               }
+}

@@ -1,0 +1,37 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "minecraft:iron_chestplate"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:circuit"
+                        },
+                        {
+                            "item":  "genesis:circuit"
+                        },
+                        {
+                            "item":  "genesis:battery"
+                        },
+                        {
+                            "item":  "genesis:battery"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:modular_armor",
+                   "count":  1
+               }
+}

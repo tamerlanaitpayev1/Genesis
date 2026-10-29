@@ -1,0 +1,25 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:inserter"
+                        },
+                        {
+                            "item":  "genesis:gear"
+                        },
+                        {
+                            "item":  "genesis:gear"
+                        },
+                        {
+                            "item":  "genesis:iron_plate"
+                        },
+                        {
+                            "item":  "genesis:iron_plate"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:long_inserter",
+                   "count":  1
+               }
+}

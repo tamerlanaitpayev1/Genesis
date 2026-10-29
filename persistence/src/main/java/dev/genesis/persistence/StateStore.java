@@ -109,7 +109,7 @@ public final class StateStore {
     }
 
     // JsonObject alone overwrites duplicate members. Parse explicitly so ambiguous snapshots fail.
-    private static JsonElement readUnique(JsonReader reader, int depth) throws IOException {
+    static JsonElement readUnique(JsonReader reader, int depth) throws IOException {
         if (depth > 64) {
             throw new IllegalArgumentException("Snapshot nesting exceeds 64 levels");
         }
@@ -149,7 +149,7 @@ public final class StateStore {
     }
 
     // Gson normally coerces strings/numbers and defaults missing primitives. Snapshots must be exact.
-    private static void validateShape(JsonElement value, Type type, String path) {
+    static void validateShape(JsonElement value, Type type, String path) {
         if (value == null) {
             throw new IllegalArgumentException("Missing required field " + path);
         }

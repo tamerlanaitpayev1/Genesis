@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:advanced_circuit"
+    },
+    {
+      "item": "genesis:advanced_circuit"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "genesis:copper_coil"
+    }
+  ],
+  "result": {
+    "id": "genesis:speed_module",
+    "count": 1
+  }
+}

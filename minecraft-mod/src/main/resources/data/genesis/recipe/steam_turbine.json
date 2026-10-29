@@ -1,0 +1,22 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:steam_engine"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:electric_motor"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:steam_turbine",
+                   "count":  1
+               }
+}

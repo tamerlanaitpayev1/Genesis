@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.genesis.fabric.diagnostics",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["GameTestFailureLoggingMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

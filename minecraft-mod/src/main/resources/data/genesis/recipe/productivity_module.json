@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:advanced_circuit"
+    },
+    {
+      "item": "genesis:advanced_circuit"
+    },
+    {
+      "item": "genesis:gear"
+    },
+    {
+      "item": "genesis:gear"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "result": {
+    "id": "genesis:productivity_module",
+    "count": 1
+  }
+}

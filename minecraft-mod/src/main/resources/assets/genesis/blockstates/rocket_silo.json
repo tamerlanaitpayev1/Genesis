@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"genesis:block/rocket_silo","y":0},"facing=east":{"model":"genesis:block/rocket_silo","y":90},"facing=south":{"model":"genesis:block/rocket_silo","y":180},"facing=west":{"model":"genesis:block/rocket_silo","y":270}}}

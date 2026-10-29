@@ -1,0 +1,12 @@
+// Explicit prepared trial profile. Ordinary START-GENESIS.cmd keeps the player's usual saves.
+gradle.beforeProject { p ->
+    if (p.path == ':minecraft-mod') {
+        p.afterEvaluate {
+            p.loom.runs.named('client') { runDir '../runs/playable-settlement-client-20261024' }
+            p.tasks.named('runClient') {
+                maxHeapSize = '1536m'
+                jvmArgs '-XX:ActiveProcessorCount=2'
+            }
+        }
+    }
+}

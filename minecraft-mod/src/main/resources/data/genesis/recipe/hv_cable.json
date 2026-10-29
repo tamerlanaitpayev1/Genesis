@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:insulated_wire"
+    },
+    {
+      "item": "genesis:insulated_wire"
+    },
+    {
+      "item": "genesis:lead_plate"
+    },
+    {
+      "item": "genesis:plastic"
+    },
+    {
+      "item": "genesis:plastic"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "genesis:hv_cable"
+  }
+}

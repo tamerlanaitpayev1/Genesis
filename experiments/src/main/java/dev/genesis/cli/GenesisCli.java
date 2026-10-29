@@ -41,6 +41,11 @@ public final class GenesisCli {
             Reusing --load's path for --save replaces it only after a successful run.
             CSV report paths must differ from snapshot paths.
 
+            Experimental V3 synthetic training: genesis train-physical-v3 --help
+            Separate V3 residual experiment: genesis train-physical-v3-residual --help
+            Fixed step-world supply experiment: genesis train-physical-v3-supply --help
+            Seen-world geometry diagnosis: genesis probe-physical-v3-geometry --help
+
             Examples:
               genesis --seed 42 --ticks 4000 --save saves/alpha.json --report reports/alpha.csv
               genesis --load saves/alpha.json --ticks 1000 --save saves/alpha.json
@@ -58,6 +63,14 @@ public final class GenesisCli {
     /** Returns a process-style exit code so callers and tests do not need a subprocess. */
     public static int run(String[] args, PrintStream out, PrintStream err) {
         try {
+            if (args.length > 0 && args[0].equals("train-physical-v3-supply"))
+                return dev.genesis.ai.PhysicalAgentSupplyTrainingV3.run(java.util.Arrays.copyOfRange(args, 1, args.length), out);
+            if (args.length > 0 && args[0].equals("probe-physical-v3-geometry"))
+                return dev.genesis.ai.PhysicalAgentGeometryProbeV3.run(java.util.Arrays.copyOfRange(args, 1, args.length), out);
+            if (args.length > 0 && args[0].equals("train-physical-v3-residual"))
+                return dev.genesis.ai.PhysicalAgentResidualTrainingV3.run(java.util.Arrays.copyOfRange(args, 1, args.length), out);
+            if (args.length > 0 && args[0].equals("train-physical-v3"))
+                return dev.genesis.ai.PhysicalAgentTrainingV3.run(java.util.Arrays.copyOfRange(args, 1, args.length), out);
             Options options = Options.parse(args);
             if (options.help()) {
                 out.print(HELP);

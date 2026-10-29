@@ -1,0 +1,28 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:boiler"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:pipe"
+                        },
+                        {
+                            "item":  "genesis:pipe"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:heat_exchanger",
+                   "count":  1
+               }
+}

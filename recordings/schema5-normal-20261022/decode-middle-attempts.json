@@ -1,0 +1,14 @@
+{
+  "first_attempt": {
+    "result": "FileNotFoundError WinError 2 in CreateProcess; FFmpeg did not start",
+    "log": "decode-middle.log",
+    "note": "Executable path was passed through Python stdin; retry used the already existing path derived from cwd."
+  },
+  "second_attempt": {
+    "exit_code": 0,
+    "log": "decode-middle-retry.log",
+    "frame": "decoded-middle.png",
+    "frame_sha256": "23b4de630263207823d6d1dff08cfbc4808845e35506990a6cb6c5b374c231e6"
+  },
+  "visual_inspection": "Decoded frame at 30 seconds inspected; source label and non-Minecraft caption visible."
+}

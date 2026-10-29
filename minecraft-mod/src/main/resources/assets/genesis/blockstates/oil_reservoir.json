@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "pressure=1": {
+      "model": "genesis:block/oil_reservoir"
+    },
+    "pressure=2": {
+      "model": "genesis:block/oil_reservoir"
+    },
+    "pressure=3": {
+      "model": "genesis:block/oil_reservoir"
+    },
+    "pressure=4": {
+      "model": "genesis:block/oil_reservoir"
+    },
+    "pressure=5": {
+      "model": "genesis:block/oil_reservoir"
+    },
+    "pressure=6": {
+      "model": "genesis:block/oil_reservoir"
+    },
+    "pressure=7": {
+      "model": "genesis:block/oil_reservoir"
+    },
+    "pressure=8": {
+      "model": "genesis:block/oil_reservoir"
+    }
+  }
+}

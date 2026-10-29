@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:metal_casing"
+    },
+    {
+      "item": "genesis:bronze_plate"
+    },
+    {
+      "item": "genesis:bronze_plate"
+    },
+    {
+      "item": "genesis:pipe"
+    },
+    {
+      "item": "genesis:pipe"
+    },
+    {
+      "item": "genesis:rubber"
+    },
+    {
+      "item": "genesis:insulated_wire"
+    },
+    {
+      "item": "genesis:circuit"
+    },
+    {
+      "item": "minecraft:bucket"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "genesis:ore_washer"
+  }
+}

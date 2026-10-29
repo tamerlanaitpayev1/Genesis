@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "genesis:tin_ore",
+    "genesis:deepslate_tin_ore",
+    "genesis:lead_ore",
+    "genesis:deepslate_lead_ore",
+    "genesis:uranium_ore",
+    "genesis:deepslate_uranium_ore",
+    "genesis:oil_deposit",
+    "genesis:oil_reservoir",
+    "genesis:cable",
+    "genesis:conveyor",
+    "genesis:coal_generator",
+    "genesis:electric_furnace",
+    "genesis:oil_pump",
+    "genesis:refinery",
+    "#genesis:factory_nodes"
+  ]
+}

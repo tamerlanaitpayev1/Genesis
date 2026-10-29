@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:electric_motor"
+    },
+    {
+      "item": "genesis:circuit"
+    },
+    {
+      "item": "genesis:circuit"
+    },
+    {
+      "item": "genesis:battery"
+    }
+  ],
+  "result": {
+    "id": "genesis:logistic_robot",
+    "count": 1
+  }
+}

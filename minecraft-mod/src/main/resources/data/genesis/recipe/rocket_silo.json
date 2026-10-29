@@ -1,0 +1,34 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:processing_unit"
+                        },
+                        {
+                            "item":  "genesis:processing_unit"
+                        },
+                        {
+                            "item":  "genesis:electric_motor"
+                        },
+                        {
+                            "item":  "genesis:electric_motor"
+                        },
+                        {
+                            "item":  "minecraft:obsidian"
+                        },
+                        {
+                            "item":  "minecraft:obsidian"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:rocket_silo",
+                   "count":  1
+               }
+}

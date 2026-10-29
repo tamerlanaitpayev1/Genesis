@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"genesis:block/ore_washer","y":0},"facing=east":{"model":"genesis:block/ore_washer","y":90},"facing=south":{"model":"genesis:block/ore_washer","y":180},"facing=west":{"model":"genesis:block/ore_washer","y":270}}}

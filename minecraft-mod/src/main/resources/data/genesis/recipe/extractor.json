@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:machine_frame"
+    },
+    {
+      "item": "genesis:copper_plate"
+    },
+    {
+      "item": "genesis:copper_plate"
+    },
+    {
+      "item": "genesis:circuit"
+    },
+    {
+      "item": "minecraft:piston"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "genesis:extractor"
+  }
+}

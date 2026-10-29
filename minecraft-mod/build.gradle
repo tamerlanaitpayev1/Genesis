@@ -19,3 +19,115 @@ processResources {
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand(version: project.version) }
 }
+
+// Fabric's headless GameTest server exercises the real world, entities, and command dispatcher.
+// Test code is a separate mod and is never included in the distributable Genesis jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+    // Explicit opt-in graphical fixture harness; never part of main/output or the release JAR.
+    uiSmoke {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+// Fabric API 2.0.5 does not offer a headless test-name filter. For focused runs, select
+// complete test classes in the copied test-mod manifest; never edit the source manifest.
+// Example: -PgameTestFilter=RelocationGameTests (comma-separated simple or full names).
+tasks.named('processGametestResources') {
+    def classFilter = providers.gradleProperty('gameTestFilter').orElse('')
+    inputs.property 'gameTestFilter', classFilter
+    inputs.property 'v3TrialModel', providers.gradleProperty('v3TrialModel').orElse('')
+    inputs.property 'v3TrialSha256', providers.gradleProperty('v3TrialSha256').orElse('')
+    doLast {
+        def manifest = new groovy.json.JsonSlurper().parse(file('src/gametest/resources/fabric.mod.json'), 'UTF-8')
+        def registered = manifest.entrypoints['fabric-gametest'] as List<String>
+        String selection = classFilter.get().trim()
+        if (!selection.isEmpty()) {
+            def requested = selection.split(',', -1).collect { it.trim() }.toSet()
+            def optionalTrial = 'dev.genesis.fabric.live.V3NativeComparisonTrialGameTests'
+            if (requested.any { it == optionalTrial || optionalTrial.endsWith('.' + it) }) {
+                def candidateFile = providers.gradleProperty('v3TrialModel').orElse('').get()
+                def candidateSha = providers.gradleProperty('v3TrialSha256').orElse('').get()
+                if (candidateFile.trim().isEmpty() || !(candidateSha ==~ /[0-9a-f]{64}/))
+                    throw new GradleException('Optional v3 comparison requires explicit v3TrialModel and lowercase64-character v3TrialSha256')
+                // Optional source is never selected by a default run and never enters the source manifest.
+                registered = registered + [optionalTrial]
+            }
+            requested.each { name ->
+                if (name.isEmpty() || !registered.any { it == name || it.endsWith('.' + name) }) {
+                    throw new GradleException("Unknown GameTest class '${name}'. Available: ${registered.join(', ')}")
+                }
+            }
+            manifest.entrypoints['fabric-gametest'] = registered.findAll { name ->
+                requested.any { it == name || name.endsWith('.' + it) }
+            }
+        }
+        def output = layout.buildDirectory.file('resources/gametest/fabric.mod.json').get().asFile
+        output.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n', 'UTF-8')
+    }
+}
+
+// Capture the Gradle project before entering Loom's run DSL, where rootProject is a boolean.
+def v3TrialProjectRoot = rootProject.projectDir.canonicalPath
+loom {
+    mods {
+        genesis { sourceSet sourceSets.main }
+        'genesis-gametest' { sourceSet sourceSets.gametest }
+        'genesis-ui-smoke' { sourceSet sourceSets.uiSmoke }
+    }
+    runs {
+        uiSmoke {
+            client()
+            name 'Genesis isolated UI fixtures'
+            source sourceSets.uiSmoke
+            runDir 'build/ui-smoke'
+            vmArg '-Xmx1G'
+            vmArg '-Dgenesis.uiSmoke=true'
+            vmArg "-Dgenesis.uiSmoke.expectedRunDir=${layout.buildDirectory.dir('ui-smoke').get().asFile.absolutePath}"
+        }
+        gametest {
+            server()
+            name 'Genesis GameTest'
+            source sourceSets.gametest
+            vmArg '-Dfabric-api.gametest'
+            vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.file('reports/gametest.xml').get().asFile.absolutePath}"
+            def optionalTrial = 'dev.genesis.fabric.live.V3NativeComparisonTrialGameTests'
+            def selectedClasses = providers.gradleProperty('gameTestFilter').orElse('').get().split(',', -1).collect { it.trim() }
+            if (selectedClasses.any { it == optionalTrial || optionalTrial.endsWith('.' + it) }) {
+                def candidateFile = providers.gradleProperty('v3TrialModel').orElse('').get()
+                def candidateSha = providers.gradleProperty('v3TrialSha256').orElse('').get()
+                if (candidateFile.trim().isEmpty() || !(candidateSha ==~ /[0-9a-f]{64}/))
+                    throw new GradleException('Optional v3 comparison requires explicit v3TrialModel and lowercase64-character v3TrialSha256')
+                vmArg "-Dgenesis.v3Trial.projectRoot=${v3TrialProjectRoot}"
+                vmArg "-Dgenesis.v3Trial.model=${candidateFile}"
+                vmArg "-Dgenesis.v3Trial.sha256=${candidateSha}"
+            }
+            // Optional reproducible constraints for headless performance checks. These do not
+            // change a player's launcher or impose a heap limit on an installed client mod.
+            if (providers.gradleProperty('gameTestMaxHeap').isPresent()) {
+                def heap = providers.gradleProperty('gameTestMaxHeap').get()
+                if (!(heap ==~ /[1-9][0-9]*[mMgG]/)) throw new GradleException('gameTestMaxHeap must look like 768m or 2g')
+                vmArg "-Xmx${heap}"
+            }
+            if (providers.gradleProperty('gameTestProcessors').isPresent()) {
+                def cpus = providers.gradleProperty('gameTestProcessors').get()
+                if (!(cpus ==~ /[0-9]+/) || cpus.toInteger() < 1 || cpus.toInteger() > 64)
+                    throw new GradleException('gameTestProcessors must be 1..64')
+                vmArg "-XX:ActiveProcessorCount=${cpus}"
+            }
+            runDir 'build/gametest'
+        }
+    }
+}
+
+tasks.named('runGametest') {
+    doFirst { layout.buildDirectory.dir('reports').get().asFile.mkdirs() }
+}
+
+tasks.named('runUiSmoke') {
+    doFirst { layout.buildDirectory.dir('ui-smoke').get().asFile.mkdirs() }
+}

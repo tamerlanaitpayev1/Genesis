@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:metal_casing"
+    },
+    {
+      "item": "genesis:bronze_plate"
+    },
+    {
+      "item": "genesis:bronze_plate"
+    },
+    {
+      "item": "genesis:gear"
+    },
+    {
+      "item": "genesis:circuit"
+    },
+    {
+      "item": "genesis:carbon_plate"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "genesis:recycler"
+  }
+}

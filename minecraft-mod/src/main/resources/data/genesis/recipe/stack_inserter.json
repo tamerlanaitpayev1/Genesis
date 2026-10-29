@@ -1,0 +1,25 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:fast_inserter"
+                        },
+                        {
+                            "item":  "genesis:advanced_circuit"
+                        },
+                        {
+                            "item":  "genesis:advanced_circuit"
+                        },
+                        {
+                            "item":  "genesis:gear"
+                        },
+                        {
+                            "item":  "genesis:gear"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:stack_inserter",
+                   "count":  1
+               }
+}

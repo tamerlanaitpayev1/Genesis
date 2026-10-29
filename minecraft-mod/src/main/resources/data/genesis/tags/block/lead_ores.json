@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "genesis:lead_ore",
+    "genesis:deepslate_lead_ore"
+  ]
+}

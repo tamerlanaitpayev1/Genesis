@@ -1,0 +1,244 @@
+{
+  "format": "genesis-social-recording-v1",
+  "kind": "static_saved_snapshot_visualization",
+  "caption": "Визуализация сохранённых снимков; не запись Minecraft",
+  "source_label": "Архивный контрольный прогон до журнала решений; seed 1",
+  "source_directory": "runs/trial/verified-normal-1",
+  "sources": {
+    "observer.html": {
+      "sha256": "22c2b5c9e6e22619f89c9cf073e63368213a99344dcb4163e0987ed995b5b294",
+      "bytes": 9271238
+    },
+    "snapshot.json": {
+      "sha256": "b7d13299e889c29b8787621f09244d58281dd077ba3d478dcd51d0fd6ae6f44c",
+      "bytes": 2562870
+    },
+    "summary.json": {
+      "sha256": "f95586774fc71ee26b4ae995f57eaf36588d14b72de77a7c0af81927b9fd3caf",
+      "bytes": 1493
+    },
+    "run.json": {
+      "sha256": "b4a82b994b7002ef2b57254033235e81ce2b0a5da8d4a87ae287f7a7df023da0",
+      "bytes": 165
+    }
+  },
+  "script_sha256": "f4d530c0580cea64fe1f383aa6de6773922ebcede64433633203229df1ff93e3",
+  "source_status": "COMPLETED",
+  "seed": "1",
+  "regime": "NORMAL",
+  "source_wall_seconds": 12.8510299,
+  "source_ticks": [
+    0,
+    20000
+  ],
+  "source_snapshot_count": 21,
+  "source_checkpoint_gaps": [],
+  "frame_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "rendered_ticks": [
+    0,
+    1000,
+    2000,
+    3000,
+    4000,
+    5000,
+    6000,
+    7000,
+    8000,
+    9000,
+    10000,
+    11000,
+    12000,
+    13000,
+    14000,
+    15000,
+    16000,
+    17000,
+    18000,
+    19000,
+    20000
+  ],
+  "seconds_per_static_snapshot": 3,
+  "width": 1280,
+  "height": 720,
+  "fps_if_encoded": 30,
+  "encoding_threads": 2,
+  "video": null,
+  "limitations": [
+    "Not a Minecraft gameplay recording.",
+    "Discrete retained checkpoints; no reconstructed movement between them.",
+    "Event and knowledge histories are bounded retained accounts, not a complete event stream.",
+    "Displayed resident labels are one-based; source resident IDs are zero-based.",
+    "Source uses rules and memory updates, with no neural weight training."
+  ],
+  "frames": [
+    {
+      "path": "frames/frame0000.png",
+      "sha256": "7686bc9a29587354da700aa9f5a75c4c6c08354ffe76a0dc456543811c185703",
+      "bytes": 83593,
+      "source_index": 0,
+      "tick": 0
+    },
+    {
+      "path": "frames/frame0001.png",
+      "sha256": "2b93d9500314deced68d22b0a9b68aea527d96c78ac61b93267b2e00e3258f50",
+      "bytes": 85057,
+      "source_index": 1,
+      "tick": 1000
+    },
+    {
+      "path": "frames/frame0002.png",
+      "sha256": "1e2237b240a8f0d7714ab5a7698ee592adefc7969a91018cab10448c0e47420b",
+      "bytes": 86053,
+      "source_index": 2,
+      "tick": 2000
+    },
+    {
+      "path": "frames/frame0003.png",
+      "sha256": "1a3cbf478bd1a6ef35c0de3919b90ba8614ee4d8c4e12edce550f3752a214ee9",
+      "bytes": 87682,
+      "source_index": 3,
+      "tick": 3000
+    },
+    {
+      "path": "frames/frame0004.png",
+      "sha256": "815002a1be467df20e47bfa09c111274e4158e2ea05222ca00e878074f4a1e9f",
+      "bytes": 87490,
+      "source_index": 4,
+      "tick": 4000
+    },
+    {
+      "path": "frames/frame0005.png",
+      "sha256": "3a2b51f230efab271aea8f193518a9ba419d8c3393d3429bbc5a4079560ee58f",
+      "bytes": 87316,
+      "source_index": 5,
+      "tick": 5000
+    },
+    {
+      "path": "frames/frame0006.png",
+      "sha256": "446b52e23e48b18a45d703c379c2096341308276cd79da36148356d04e09652c",
+      "bytes": 88974,
+      "source_index": 6,
+      "tick": 6000
+    },
+    {
+      "path": "frames/frame0007.png",
+      "sha256": "adda4f7ecd583e40dd2e2a6e16a85e85b9bab52f23c70aff6f431cc226e061b5",
+      "bytes": 89914,
+      "source_index": 7,
+      "tick": 7000
+    },
+    {
+      "path": "frames/frame0008.png",
+      "sha256": "6ca91c135389c727dc869e0ae29eb43e4040c6343a566b82ca438aa43ab1550b",
+      "bytes": 90210,
+      "source_index": 8,
+      "tick": 8000
+    },
+    {
+      "path": "frames/frame0009.png",
+      "sha256": "7ee744aa82994280ef784cefef8b2bb7e8cd121b8dd7e1dc72da47a994def4c5",
+      "bytes": 90317,
+      "source_index": 9,
+      "tick": 9000
+    },
+    {
+      "path": "frames/frame0010.png",
+      "sha256": "fff5a815ef506f0e15a5fd087881f2e4f6013433351f30c8558df56a5e18cfbe",
+      "bytes": 90770,
+      "source_index": 10,
+      "tick": 10000
+    },
+    {
+      "path": "frames/frame0011.png",
+      "sha256": "a46085675ffac1ec16735e62b97e2034d2ffe2d1de70dffa616de9c3a137eefb",
+      "bytes": 90040,
+      "source_index": 11,
+      "tick": 11000
+    },
+    {
+      "path": "frames/frame0012.png",
+      "sha256": "cdf94145bb03332ca871fd661bd64fd810a315f3c9c7c82755d7d36bdde6ae12",
+      "bytes": 90157,
+      "source_index": 12,
+      "tick": 12000
+    },
+    {
+      "path": "frames/frame0013.png",
+      "sha256": "2cf36d23f82a43504e8a233415d15a403fc559b26718824d1cb76f68cf5a562c",
+      "bytes": 93332,
+      "source_index": 13,
+      "tick": 13000
+    },
+    {
+      "path": "frames/frame0014.png",
+      "sha256": "20a226a1e03c4cf09678c7bc57f5779973383e32c2cefe1b93322186cd4bb32b",
+      "bytes": 92706,
+      "source_index": 14,
+      "tick": 14000
+    },
+    {
+      "path": "frames/frame0015.png",
+      "sha256": "ca735b4403966f1b3bf6cf3a68d5d1d88568e64c3a30f6d0d1cd07455e3df612",
+      "bytes": 93370,
+      "source_index": 15,
+      "tick": 15000
+    },
+    {
+      "path": "frames/frame0016.png",
+      "sha256": "0860ca9c964655675aea2700cffa9470602d8fb119bc720ffd20a6230c7592fc",
+      "bytes": 94272,
+      "source_index": 16,
+      "tick": 16000
+    },
+    {
+      "path": "frames/frame0017.png",
+      "sha256": "40892dc3fa7c57689a1f8db85167077d39c19775bb27dfe38b98f8bb56d02231",
+      "bytes": 93758,
+      "source_index": 17,
+      "tick": 17000
+    },
+    {
+      "path": "frames/frame0018.png",
+      "sha256": "675ef80c724847ae04da7808ecfe8f8977a08ea21f1ef0d9192771a2b0286dc8",
+      "bytes": 93284,
+      "source_index": 18,
+      "tick": 18000
+    },
+    {
+      "path": "frames/frame0019.png",
+      "sha256": "53b29601a86e1b0b17d579eae9a5c38210963e2eb520f3e321e586c6f2945e2b",
+      "bytes": 94528,
+      "source_index": 19,
+      "tick": 19000
+    },
+    {
+      "path": "frames/frame0020.png",
+      "sha256": "bd8218ad3a87dc497758a98f4ced3a37f3757c8beb23151db990e6bf6cf48615",
+      "bytes": 91786,
+      "source_index": 20,
+      "tick": 20000
+    }
+  ]
+}

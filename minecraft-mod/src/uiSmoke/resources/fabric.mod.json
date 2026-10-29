@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "genesis-ui-smoke",
+  "version": "1.0.0",
+  "name": "Genesis isolated UI fixtures",
+  "description": "Development-only rendering fixtures. Does not create, load or join a world.",
+  "environment": "client",
+  "entrypoints": {"client": ["dev.genesis.fabric.uismoke.UiSmokeClient"]},
+  "mixins": ["genesis-ui-smoke.mixins.json"],
+  "depends": {"genesis": "*", "fabric-screen-api-v1": "*", "fabric-lifecycle-events-v1": "*"}
+}

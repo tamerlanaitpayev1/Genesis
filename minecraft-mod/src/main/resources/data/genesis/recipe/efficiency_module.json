@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:advanced_circuit"
+    },
+    {
+      "item": "genesis:advanced_circuit"
+    },
+    {
+      "item": "genesis:battery"
+    }
+  ],
+  "result": {
+    "id": "genesis:efficiency_module",
+    "count": 1
+  }
+}

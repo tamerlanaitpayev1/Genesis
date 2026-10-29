@@ -1,0 +1,260 @@
+{
+  "format": "genesis-social-recording-v1",
+  "kind": "static_saved_snapshot_visualization",
+  "caption": "Визуализация сохранённых снимков; не запись Minecraft",
+  "source_label": "NORMAL, seed 1, schema 5, 22.10.2026",
+  "source_directory": "runs/validation/social-schema5-20261022/artifacts/normal",
+  "sources": {
+    "observer.html": {
+      "sha256": "fd5e9c10d0660d49ff5cdb26d3edfd979f67ad27381ee2fe3a6119e78166827e",
+      "bytes": 17343730
+    },
+    "snapshot.json": {
+      "sha256": "2d92440edc99140236f0578f23b2088aea9f4266a5e8c1152156a213bad591d8",
+      "bytes": 4001008
+    },
+    "summary.json": {
+      "sha256": "c86ad782b4aa88ef003ded8fc53c9f6eca50d4472618ccf5d6f44471b7ae18c5",
+      "bytes": 2123
+    },
+    "run.json": {
+      "sha256": "c9b2972c16791a384cc0c43467d01dca409146deaeef63b3867567ddd5cc7ac2",
+      "bytes": 165
+    }
+  },
+  "script_sha256": "822d1ed6296633c98bdb30cd6695ebc579173b85220d3a501cec03ba9b8a7db5",
+  "source_status": "COMPLETED",
+  "seed": "1",
+  "regime": "NORMAL",
+  "source_wall_seconds": 19.1647794,
+  "source_ticks": [
+    0,
+    20000
+  ],
+  "source_snapshot_count": 21,
+  "source_checkpoint_gaps": [],
+  "frame_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "rendered_ticks": [
+    0,
+    1000,
+    2000,
+    3000,
+    4000,
+    5000,
+    6000,
+    7000,
+    8000,
+    9000,
+    10000,
+    11000,
+    12000,
+    13000,
+    14000,
+    15000,
+    16000,
+    17000,
+    18000,
+    19000,
+    20000
+  ],
+  "seconds_per_static_snapshot": 3,
+  "width": 1280,
+  "height": 720,
+  "fps_if_encoded": 30,
+  "encoding_threads": 2,
+  "video": {
+    "path": "social-observer.webm",
+    "bytes": 2173060,
+    "sha256": "774dbcdbbbac51888e2ecf8ab383d4f768029668abd487931a5f891da22ba663",
+    "encoder_sha256": "5b8f3f59ba61685828939ff3c833109748adbdea2fff4b4ae570c9fc0fc1ff4d",
+    "codec": "VP8",
+    "container": "WebM",
+    "expected_seconds": 63,
+    "verified_seconds": 63.0
+  },
+  "limitations": [
+    "Not a Minecraft gameplay recording.",
+    "Discrete retained checkpoints; no reconstructed movement between them.",
+    "Event and knowledge histories are bounded retained accounts, not a complete event stream.",
+    "Displayed resident labels are one-based; source resident IDs are zero-based.",
+    "Source uses rules and memory updates, with no neural weight training."
+  ],
+  "frames": [
+    {
+      "path": "frames/frame0000.png",
+      "sha256": "dc6f74648f74635421620ab191488467866090e1d29b35d91108566ebbadb89b",
+      "bytes": 83468,
+      "source_index": 0,
+      "tick": 0
+    },
+    {
+      "path": "frames/frame0001.png",
+      "sha256": "cd969d860b0d33d7d5456d8b99f3e384992b7d5299049aa46713ee7a4811fbc6",
+      "bytes": 84935,
+      "source_index": 1,
+      "tick": 1000
+    },
+    {
+      "path": "frames/frame0002.png",
+      "sha256": "8efcab99f42d5f8b930b6701de6b8cb981fd8dea831f5df30dc731ace3d5fcb5",
+      "bytes": 85929,
+      "source_index": 2,
+      "tick": 2000
+    },
+    {
+      "path": "frames/frame0003.png",
+      "sha256": "0a8039ace0f94dbb20857e001dafac4998f2f9ec6212d65df76f2fa3eb550b09",
+      "bytes": 87560,
+      "source_index": 3,
+      "tick": 3000
+    },
+    {
+      "path": "frames/frame0004.png",
+      "sha256": "f23af92a3dc2f9d719b94ab4ecb3ca1cef24a72773bbd56202f5978d4b1ee4c5",
+      "bytes": 87364,
+      "source_index": 4,
+      "tick": 4000
+    },
+    {
+      "path": "frames/frame0005.png",
+      "sha256": "dd2d454c582df5cb8f01b477d3023f8af1e3adf4d539ebd4a9078b7cebc37e8b",
+      "bytes": 87195,
+      "source_index": 5,
+      "tick": 5000
+    },
+    {
+      "path": "frames/frame0006.png",
+      "sha256": "0c1cb8a9a64da03bfbe0ecc257a927d67f2de905c2d7bf445828f0da47704cc4",
+      "bytes": 88853,
+      "source_index": 6,
+      "tick": 6000
+    },
+    {
+      "path": "frames/frame0007.png",
+      "sha256": "a87597bb28ad4abe614d7cf03b1aa663bbbd66d685593c640802d2e0f317274c",
+      "bytes": 89788,
+      "source_index": 7,
+      "tick": 7000
+    },
+    {
+      "path": "frames/frame0008.png",
+      "sha256": "fee3dfe0a45843fe71c4d62f88fff9ffd310104198758818f985d1323500dbae",
+      "bytes": 90087,
+      "source_index": 8,
+      "tick": 8000
+    },
+    {
+      "path": "frames/frame0009.png",
+      "sha256": "ad5ab43773fd2d864c42a4d92d051e1a65a0dfeff52981b2923b9b5873eb9b83",
+      "bytes": 90197,
+      "source_index": 9,
+      "tick": 9000
+    },
+    {
+      "path": "frames/frame0010.png",
+      "sha256": "17b56ed67019b51b55f4b3feab59d7e852ee3be15a3480688749583d8396696c",
+      "bytes": 90647,
+      "source_index": 10,
+      "tick": 10000
+    },
+    {
+      "path": "frames/frame0011.png",
+      "sha256": "6954aca9fae0387d4a65c5c26f6f71bef2737591845d748f2dabb0c3ea2d23dd",
+      "bytes": 89914,
+      "source_index": 11,
+      "tick": 11000
+    },
+    {
+      "path": "frames/frame0012.png",
+      "sha256": "cae1a02900d39b0a5a5bc5d892f7f472447848289e90e89811ff274ed8d1305f",
+      "bytes": 90032,
+      "source_index": 12,
+      "tick": 12000
+    },
+    {
+      "path": "frames/frame0013.png",
+      "sha256": "7271a180d966f73539b998f4587cf0ab8e692de18f2dfa6f414794287a41c380",
+      "bytes": 93202,
+      "source_index": 13,
+      "tick": 13000
+    },
+    {
+      "path": "frames/frame0014.png",
+      "sha256": "41177a6dbd33be967879e1603c25dab0c55561fc99c95d58e2fa75e2272596fd",
+      "bytes": 92582,
+      "source_index": 14,
+      "tick": 14000
+    },
+    {
+      "path": "frames/frame0015.png",
+      "sha256": "ca953e35f95a5c406442f33eedbbea408e4b1e4a191dca49301ed7038ba38598",
+      "bytes": 93246,
+      "source_index": 15,
+      "tick": 15000
+    },
+    {
+      "path": "frames/frame0016.png",
+      "sha256": "eb5b8c9a1d55ec642201a844cb4fd57cd150b2be7db8d7cd4afef85f10cbea3b",
+      "bytes": 94150,
+      "source_index": 16,
+      "tick": 16000
+    },
+    {
+      "path": "frames/frame0017.png",
+      "sha256": "d96ca5f7ffac8cfd169d2c870baeb2ddfdbaa1d38b84671f32322218a86d3bce",
+      "bytes": 93630,
+      "source_index": 17,
+      "tick": 17000
+    },
+    {
+      "path": "frames/frame0018.png",
+      "sha256": "c8561a4c0bf4f063150d3e2285fdca81dda5fcfab5da2c75913fa9ddf461a080",
+      "bytes": 93158,
+      "source_index": 18,
+      "tick": 18000
+    },
+    {
+      "path": "frames/frame0019.png",
+      "sha256": "300c455207de84b604c14e597237d23c11d77b43102a42a61b9fd8fff99a997f",
+      "bytes": 94400,
+      "source_index": 19,
+      "tick": 19000
+    },
+    {
+      "path": "frames/frame0020.png",
+      "sha256": "32417bbbcd6b46685250ba504d64a7c45adc5238446b88bdb845c58f749d2a47",
+      "bytes": 91660,
+      "source_index": 20,
+      "tick": 20000
+    }
+  ],
+  "encoding_input": {
+    "codec": "MJPEG",
+    "jpeg_quality": 95,
+    "chroma_subsampling": 0,
+    "bytes": 5050459,
+    "sha256": "a56961eb29286fab376acb0bf595b22ea98f362536fa6369dc6aa2dc5b5856de"
+  }
+}

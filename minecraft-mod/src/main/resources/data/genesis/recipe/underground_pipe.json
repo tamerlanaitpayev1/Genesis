@@ -1,0 +1,22 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:pipe"
+                        },
+                        {
+                            "item":  "genesis:pipe"
+                        },
+                        {
+                            "item":  "genesis:iron_plate"
+                        },
+                        {
+                            "item":  "genesis:iron_plate"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:underground_pipe",
+                   "count":  2
+               }
+}

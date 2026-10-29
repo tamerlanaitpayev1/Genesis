@@ -1,0 +1,22 @@
+// Local observation profile, separate from ordinary development/player saves.
+gradle.beforeProject { p ->
+    if (p.path == ':minecraft-mod') {
+        p.afterEvaluate {
+            p.loom.runs.named('client') { runDir '../runs/observer-client' }
+            p.tasks.named('runClient') {
+                maxHeapSize = '1536m'
+                jvmArgs '-XX:ActiveProcessorCount=2'
+                doFirst {
+                    def profile = new File(p.rootDir, 'runs/observer-client')
+                    profile.mkdirs()
+                    def options = new File(profile, 'options.txt').toPath()
+                    if (!java.nio.file.Files.exists(options)) {
+                        java.nio.file.Files.writeString(options,
+                            'maxFps:60\nrenderDistance:8\nsimulationDistance:6\nfullscreen:false\npauseOnLostFocus:true\n',
+                            java.nio.charset.StandardCharsets.UTF_8, java.nio.file.StandardOpenOption.CREATE_NEW)
+                    }
+                }
+            }
+        }
+    }
+}

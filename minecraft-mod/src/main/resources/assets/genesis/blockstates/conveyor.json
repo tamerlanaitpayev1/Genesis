@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "genesis:block/conveyor"
+    },
+    "facing=east": {
+      "model": "genesis:block/conveyor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "genesis:block/conveyor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "genesis:block/conveyor",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:provider_chest"
+                        },
+                        {
+                            "item":  "genesis:iron_plate"
+                        },
+                        {
+                            "item":  "genesis:iron_plate"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:storage_chest",
+                   "count":  1
+               }
+}

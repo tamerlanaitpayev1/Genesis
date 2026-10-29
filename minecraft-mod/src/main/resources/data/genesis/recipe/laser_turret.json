@@ -1,0 +1,31 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:battery"
+                        },
+                        {
+                            "item":  "genesis:battery"
+                        },
+                        {
+                            "item":  "genesis:gun_turret"
+                        },
+                        {
+                            "item":  "genesis:advanced_circuit"
+                        },
+                        {
+                            "item":  "genesis:advanced_circuit"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        },
+                        {
+                            "item":  "genesis:steel_plate"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:laser_turret",
+                   "count":  1
+               }
+}

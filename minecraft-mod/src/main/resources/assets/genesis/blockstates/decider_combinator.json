@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"genesis:block/decider_combinator","y":0},"facing=east":{"model":"genesis:block/decider_combinator","y":90},"facing=south":{"model":"genesis:block/decider_combinator","y":180},"facing=west":{"model":"genesis:block/decider_combinator","y":270}}}

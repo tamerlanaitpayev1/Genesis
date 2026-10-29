@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:factory_furnace"
+    },
+    {
+      "item": "genesis:metal_casing"
+    },
+    {
+      "item": "genesis:copper_plate"
+    },
+    {
+      "item": "genesis:copper_plate"
+    },
+    {
+      "item": "genesis:rubber"
+    },
+    {
+      "item": "genesis:rubber"
+    },
+    {
+      "item": "genesis:circuit"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "genesis:alloy_furnace"
+  }
+}

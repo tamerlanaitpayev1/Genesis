@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:metal_casing"
+    },
+    {
+      "item": "genesis:lead_plate"
+    },
+    {
+      "item": "genesis:lead_plate"
+    },
+    {
+      "item": "genesis:carbon_plate"
+    },
+    {
+      "item": "genesis:electric_motor"
+    },
+    {
+      "item": "genesis:advanced_circuit"
+    },
+    {
+      "item": "genesis:insulated_wire"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "genesis:thermal_separator"
+  }
+}

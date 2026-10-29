@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:machine_frame"
+    },
+    {
+      "item": "genesis:iron_plate"
+    },
+    {
+      "item": "genesis:iron_plate"
+    },
+    {
+      "item": "genesis:gear"
+    },
+    {
+      "item": "genesis:gear"
+    },
+    {
+      "item": "minecraft:piston"
+    },
+    {
+      "item": "genesis:circuit"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "genesis:metal_former"
+  }
+}

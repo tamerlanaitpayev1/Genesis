@@ -1,0 +1,19 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:copper_wire"
+                        },
+                        {
+                            "item":  "genesis:copper_wire"
+                        },
+                        {
+                            "item":  "minecraft:redstone"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:signal_wire",
+                   "count":  4
+               }
+}

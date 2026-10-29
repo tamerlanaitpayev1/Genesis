@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:overworld",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "genesis:continent_biomes",
+      "radius": 768,
+      "shape_seed": 20261026,
+      "plains": "minecraft:plains",
+      "forest": "minecraft:forest",
+      "taiga": "minecraft:taiga",
+      "beach": "minecraft:beach",
+      "ocean": "minecraft:ocean"
+    },
+    "settings": "genesis:continent"
+  }
+}

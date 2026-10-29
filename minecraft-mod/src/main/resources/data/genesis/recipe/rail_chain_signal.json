@@ -1,0 +1,19 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "category":  "misc",
+    "ingredients":  [
+                        {
+                            "item":  "genesis:rail_signal"
+                        },
+                        {
+                            "item":  "genesis:circuit"
+                        },
+                        {
+                            "item":  "minecraft:quartz"
+                        }
+                    ],
+    "result":  {
+                   "id":  "genesis:rail_chain_signal",
+                   "count":  1
+               }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:machine_frame"
+    },
+    {
+      "item": "genesis:iron_plate"
+    },
+    {
+      "item": "genesis:iron_plate"
+    },
+    {
+      "item": "genesis:gear"
+    },
+    {
+      "item": "genesis:gear"
+    },
+    {
+      "item": "genesis:circuit"
+    },
+    {
+      "item": "minecraft:piston"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "genesis:ore_crusher"
+  }
+}

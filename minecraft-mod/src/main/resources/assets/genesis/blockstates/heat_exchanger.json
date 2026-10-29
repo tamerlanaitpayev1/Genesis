@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"genesis:block/heat_exchanger","y":0},"facing=east":{"model":"genesis:block/heat_exchanger","y":90},"facing=south":{"model":"genesis:block/heat_exchanger","y":180},"facing=west":{"model":"genesis:block/heat_exchanger","y":270}}}

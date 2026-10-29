@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"genesis:block/extractor","y":0},"facing=east":{"model":"genesis:block/extractor","y":90},"facing=south":{"model":"genesis:block/extractor","y":180},"facing=west":{"model":"genesis:block/extractor","y":270}}}

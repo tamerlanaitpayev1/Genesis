@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"genesis:block/rail_chain_signal","y":0},"facing=east":{"model":"genesis:block/rail_chain_signal","y":90},"facing=south":{"model":"genesis:block/rail_chain_signal","y":180},"facing=west":{"model":"genesis:block/rail_chain_signal","y":270}}}

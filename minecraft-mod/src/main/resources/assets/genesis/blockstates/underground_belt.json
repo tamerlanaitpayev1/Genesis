@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"genesis:block/underground_belt","y":0},"facing=east":{"model":"genesis:block/underground_belt","y":90},"facing=south":{"model":"genesis:block/underground_belt","y":180},"facing=west":{"model":"genesis:block/underground_belt","y":270}}}

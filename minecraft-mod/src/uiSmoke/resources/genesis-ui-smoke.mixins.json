@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.genesis.fabric.uismoke.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["UiSmokeWindowMixin", "UiSmokeHandledScreenMixin"],
+  "injectors": {"defaultRequire": 1}
+}

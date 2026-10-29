@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "genesis:metal_casing"
+    },
+    {
+      "item": "genesis:copper_coil"
+    },
+    {
+      "item": "genesis:copper_coil"
+    },
+    {
+      "item": "genesis:insulated_wire"
+    },
+    {
+      "item": "genesis:insulated_wire"
+    },
+    {
+      "item": "genesis:circuit"
+    },
+    {
+      "item": "genesis:iron_plate"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "genesis:mv_lv_transformer"
+  }
+}
