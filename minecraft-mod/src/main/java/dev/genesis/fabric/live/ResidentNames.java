@@ -17,7 +17,7 @@ public final class ResidentNames {
         return "genesis.activity." + switch (first) {
             case "REPAIR" -> "repair";
             case "IDLE" -> "idle";
-            case "EAT", "TAKE_FOOD" -> "eat";
+            case "EAT", "AGENT_EAT_CARRIED", "TAKE_FOOD" -> "eat";
             case "DRINK" -> "drink";
             case "REST", "SLEEP" -> "rest";
             case "FLEE" -> "flee";

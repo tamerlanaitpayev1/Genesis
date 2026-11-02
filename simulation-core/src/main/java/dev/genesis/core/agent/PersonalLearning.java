@@ -22,7 +22,7 @@ import static dev.genesis.core.agent.WorldAgentProtocol.*;
  * The caller must journal accept/apply atomically and call terminate on native death.
  */
 public final class PersonalLearning {
-    public static final int VERSION = 1, MAX_FEATURES = 256, MAX_UPDATES = 10_000;
+    public static final int VERSION = 1, MAX_FEATURES = 320, MAX_UPDATES = 10_000;
     public static final double LEARNING_RATE = .02, ERROR_CLIP = 1, MAX_L1 = .15, MAX_SCORE_ADJUSTMENT = .15;
     private static final List<String> MINERALS = MineralCatalog.minerals().stream().map(MineralCatalog.Mineral::dropItem).distinct().sorted().toList();
     public static final String RULE_DEFINITION = rules();
@@ -30,6 +30,7 @@ public final class PersonalLearning {
     private static final String V1_FEATURE_HASH = featureHash(1, CandidatePolicy.SEMANTICS, CandidatePolicy.SENSOR_CONTRACT, CandidatePolicy.FEATURES);
     private static final String V2_FEATURE_HASH = featureHash(2, CandidatePolicyV2.SEMANTICS, CandidatePolicyV2.SENSOR_CONTRACT, CandidatePolicyV2.FEATURES);
     private static final String V3_FEATURE_HASH = featureHash(3, CandidatePolicyV3.SEMANTICS, CandidatePolicyV3.SENSOR_CONTRACT, CandidatePolicyV3.FEATURES);
+    private static final String V4_FEATURE_HASH = featureHash(4, CandidatePolicyV4.SEMANTICS, CandidatePolicyV4.SENSOR_CONTRACT, CandidatePolicyV4.FEATURES);
     public enum Status { ACTIVE, CAPPED, DEAD }
     public enum Disposition { LEARNED, SKIPPED_CANCELLED, SKIPPED_CAP, SKIPPED_INTERVENTION }
     public enum Intervention { NONE, OPERATOR_COMMAND, LEARNING_DISABLED, CONTROLLER_CHANGE, PROFILE_CHANGE }
@@ -133,11 +134,14 @@ public final class PersonalLearning {
     public record Applied(State state, ApplyStatus status) { }
 
     public static Contract contractFor(AgentPolicy base) {
+        if (base instanceof CandidatePolicyV5)
+            throw new IllegalArgumentException("V5 private learning is not supported; retained personal state must remain unchanged");
         List<String> names;
         if (base instanceof CandidatePolicy) names = CandidatePolicy.FEATURES;
         else if (base instanceof CandidatePolicyV2) names = CandidatePolicyV2.FEATURES;
         else if (base instanceof CandidatePolicyV3) names = CandidatePolicyV3.FEATURES;
-        else throw new IllegalArgumentException("Personal adaptation supports exact verified v1/v2/v3 classes only");
+        else if (base instanceof CandidatePolicyV4) names = CandidatePolicyV4.FEATURES;
+        else throw new IllegalArgumentException("Personal adaptation supports exact verified v1/v2/v3/v4 classes only");
         return new Contract(base.version(), base.sha256(), featureHash(base.version(), base.semantics(), base.sensorContract(), names), names.size(), RULE_HASH);
     }
 
@@ -148,6 +152,7 @@ public final class PersonalLearning {
             case 1 -> contract.featureCount() == CandidatePolicy.FEATURES.size() && contract.featureHash().equals(V1_FEATURE_HASH);
             case 2 -> contract.featureCount() == CandidatePolicyV2.FEATURES.size() && contract.featureHash().equals(V2_FEATURE_HASH);
             case 3 -> contract.featureCount() == CandidatePolicyV3.FEATURES.size() && contract.featureHash().equals(V3_FEATURE_HASH);
+            case 4 -> contract.featureCount() == CandidatePolicyV4.FEATURES.size() && contract.featureHash().equals(V4_FEATURE_HASH);
             default -> false;
         };
     }
@@ -356,7 +361,8 @@ public final class PersonalLearning {
     private static void supported(Receipt receipt) {
         boolean supported = switch (receipt.action().kind()) {
             case WAIT, CANCEL, MOVE, HARVEST, DRINK, EAT, DEPOSIT, REST, WITHDRAW, CRAFT, PLACE -> true;
-            case EQUIP -> receipt.contract().modelVersion() == 2 || receipt.contract().modelVersion() == 3;
+            case EQUIP -> receipt.contract().modelVersion() >= 2 && receipt.contract().modelVersion() <= 4;
+            case TILL, EAT_CARRIED -> receipt.contract().modelVersion() == 4;
             default -> false;
         };
         require(supported, "Action outside frozen model vocabulary");

@@ -10,14 +10,14 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
 /** Bounded retry for temporary sharing conflicts; never changes permissions or deletes the destination. */
-final class AtomicStateFiles {
+public final class AtomicStateFiles {
     static final int MAX_ATTEMPTS = 3;
     static final long RETRY_MILLIS = 20;
     @FunctionalInterface interface Move { void run(Path source, Path destination, boolean atomic) throws IOException; }
     @FunctionalInterface interface Pause { void run(long millis) throws InterruptedException; }
     private AtomicStateFiles() { }
 
-    static void replace(Path source, Path destination) throws IOException {
+    public static void replace(Path source, Path destination) throws IOException {
         replace(source, destination, (from, to, atomic) -> {
             if (atomic) Files.move(from, to, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
             else Files.move(from, to, StandardCopyOption.REPLACE_EXISTING);

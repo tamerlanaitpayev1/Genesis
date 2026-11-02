@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import dev.genesis.core.agent.AgentExperience;
+import dev.genesis.core.agent.AgentFood;
 import dev.genesis.core.agent.AgentSpatialMemory;
 import dev.genesis.core.agent.AgentEquipment;
 import dev.genesis.core.agent.AgentPerception;
@@ -502,6 +503,16 @@ public final class LiveSettlement implements AutoCloseable {
 
     /** Read-only local view. The lease is transient, one per person, and never survives reload. */
     public WorldAgentProtocol.Observation observeAgent(String residentId, List<WorldAgentProtocol.Position> targets) {
+        return observeAgent(residentId, targets, false);
+    }
+
+    /** Explicit V5-only sensor; old observation entry points retain their exact visible facts. */
+    public WorldAgentProtocol.Observation observeAgentV5(String residentId, List<WorldAgentProtocol.Position> targets) {
+        return observeAgent(residentId, targets, true);
+    }
+
+    private WorldAgentProtocol.Observation observeAgent(String residentId, List<WorldAgentProtocol.Position> targets,
+                                                        boolean miningAvailabilityV5) {
         requireAgentThread();
         if (terminalResident(residentId)) throw new IllegalStateException("RESIDENT_DEAD");
         if (!agentControlled()) throw new IllegalStateException("Agent controller is not selected");
@@ -519,6 +530,7 @@ public final class LiveSettlement implements AutoCloseable {
         observationsThisTick++;
         var blocks = dev.genesis.core.agent.AgentContainerAccess.decorate(
                 LiveAgentView.observe(world, entity, targets), LiveAgentView.position(stockpile()));
+        if (miningAvailabilityV5) blocks = observeMiningAvailabilityV5(blocks, resident, entity);
         String detail = resident.lastDecision.replaceAll("\\p{Cntrl}", " ");
         if (detail.length() > 256) detail = detail.substring(0, 256);
         var view = new WorldAgentProtocol.Observation(UUID.randomUUID().toString(), resident.id, data.tick,
@@ -533,6 +545,24 @@ public final class LiveSettlement implements AutoCloseable {
         return view;
     }
 
+    /** Only already visible catalog targets; no loot planner, resource scan, path search or chunk loading. */
+    private List<WorldAgentProtocol.SeenBlock> observeMiningAvailabilityV5(List<WorldAgentProtocol.SeenBlock> blocks,
+                                                                          Resident resident, LiveResident entity) {
+        if (blocks.stream().noneMatch(dev.genesis.core.agent.AgentMiningAvailability::target)) return blocks;
+        String pickaxe = toolFor(resident, ToolCatalog.Kind.PICKAXE);
+        var tier = pickaxe == null ? java.util.OptionalInt.empty() : ToolCatalog.pickaxeTier(pickaxe);
+        // quarryExclusions inspects the live shaft network when a sawmill exists. A sensing pass must
+        // not traverse that network: retain UNKNOWN until an authoritative action guard revalidates.
+        Set<BlockPos> excluded = tier.isPresent() && data.sawmill == null ? quarryExclusions() : null;
+        return dev.genesis.core.agent.AgentMiningAvailability.decorate(blocks, LiveAgentView.position(entity.getBlockPos()), cell -> {
+            if (tier.isEmpty()) return dev.genesis.core.agent.AgentMiningAvailability.Status.UNAVAILABLE;
+            if (excluded == null) return dev.genesis.core.agent.AgentMiningAvailability.Status.UNKNOWN;
+            return LiveGeology.agentMiningAvailable(world, entity.getBlockPos(), LiveAgentView.block(cell.position()), excluded, tier.getAsInt())
+                    ? dev.genesis.core.agent.AgentMiningAvailability.Status.AVAILABLE
+                    : dev.genesis.core.agent.AgentMiningAvailability.Status.UNAVAILABLE;
+        });
+    }
+
     /** Apply an intention, never run agent code on the Minecraft thread. Effects still pass through work()/WAL. */
     public WorldAgentProtocol.Submission submitAgent(String residentId, WorldAgentProtocol.Intent intent) throws IOException {
         return submitAgentInternal(residentId, intent, null);
@@ -542,6 +572,23 @@ public final class LiveSettlement implements AutoCloseable {
     public WorldAgentProtocol.Submission submitPersonalAgent(String residentId, WorldAgentProtocol.Intent intent,
                                                             PersonalLearning.Receipt receipt) throws IOException {
         return submitAgentInternal(residentId, intent, java.util.Objects.requireNonNull(receipt, "personal receipt"));
+    }
+
+    /** Narrow feedback-only pilot: called after valid own authority and world-target checks, never for a personal receipt. */
+    private WorldAgentProtocol.Submission rejectIdleMiningCapability(Resident resident, WorldAgentProtocol.Intent intent) throws IOException {
+        var result = new WorldAgentProtocol.Submission(false, "MINING_UNAVAILABLE", resident.agentSequence);
+        // A rejected competing request must not overwrite an accepted task's feedback or receipt.
+        if (!resident.task.equals("IDLE")) return result;
+        String detail = "Rejected " + intent.kind() + " #" + intent.sequence() + " target="
+                + intent.target().x() + "," + intent.target().y() + "," + intent.target().z() + ": MINING_UNAVAILABLE";
+        if (resident.decisionSource.equals("AGENT") && resident.actionResult.equals("REJECTED") && resident.lastDecision.equals(detail))
+            return result; // Same refusal is not a new accepted event or another disk write.
+        Data next = copyData();
+        Resident worker = next.residents.stream().filter(person -> person.id.equals(resident.id)).findFirst().orElseThrow();
+        worker.decisionSource = "AGENT"; worker.actionResult = "REJECTED"; worker.lastDecision = detail;
+        // Accepted sequence/history, task/work, resources and all private learning fields stay untouched.
+        LiveSnapshotValidator.validate(encode(next)); updateState(next); data = next;
+        return result;
     }
 
     private WorldAgentProtocol.Submission submitAgentInternal(String residentId, WorldAgentProtocol.Intent intent,
@@ -596,6 +643,7 @@ public final class LiveSettlement implements AutoCloseable {
             case REST -> "REST";
             case DRINK -> "DRINK";
             case EAT -> "EAT";
+            case EAT_CARRIED -> "AGENT_EAT_CARRIED";
             case DEPOSIT -> "DEPOSIT";
             case WITHDRAW -> "AGENT_WITHDRAW";
             case CRAFT -> "AGENT_CRAFT";
@@ -614,10 +662,13 @@ public final class LiveSettlement implements AutoCloseable {
             }
         };
         if (task == null) return new WorldAgentProtocol.Submission(false, "UNSUPPORTED_TARGET", sequence);
+        if (task.equals("AGENT_EAT_CARRIED") && resident.cargo.getOrDefault(intent.resourceId(), 0) < 1)
+            return new WorldAgentProtocol.Submission(false, "CARRIED_FOOD_UNAVAILABLE", sequence);
         if (task.equals("AGENT_EQUIP") && !canEquip(resident, intent.resourceId()))
             return new WorldAgentProtocol.Submission(false, "EQUIPMENT_UNAVAILABLE", sequence);
         if (task.equals("AGENT_MINE") && !agentMiningAvailable(resident, entity, target))
-            return new WorldAgentProtocol.Submission(false, "MINING_UNAVAILABLE", sequence);
+            return receipt == null ? rejectIdleMiningCapability(resident, intent)
+                    : new WorldAgentProtocol.Submission(false, "MINING_UNAVAILABLE", sequence);
         if ((task.equals("AGENT_TILL") || task.equals("AGENT_PLANT"))
                 && agentFarmPlan(resident, entity, task, target, intent.resourceId(), observation).isEmpty())
             return new WorldAgentProtocol.Submission(false, "FARMING_UNAVAILABLE", sequence);
@@ -671,7 +722,7 @@ public final class LiveSettlement implements AutoCloseable {
         worker.task = task; worker.target = task.equals("IDLE") ? null : Pos.of(target);
         worker.agentCount = intent.count();
         if (task.equals("AGENT_CRAFT")) worker.recipe = intent.resourceId();
-        if (task.equals("AGENT_PLACE") || task.equals("AGENT_PLANT") || task.equals("AGENT_WITHDRAW") || task.equals("AGENT_EQUIP")) worker.material = intent.resourceId();
+        if (task.equals("AGENT_PLACE") || task.equals("AGENT_PLANT") || task.equals("AGENT_WITHDRAW") || task.equals("AGENT_EQUIP") || task.equals("AGENT_EAT_CARRIED")) worker.material = intent.resourceId();
         if (task.equals("AGENT_TILL")) worker.destination = Pos.of(target.up());
         if (task.equals("AGENT_PLANT")) worker.destination = Pos.of(target.down());
         worker.actionResult = intent.kind() == WorldAgentProtocol.Kind.CANCEL ? "CANCELLED"
@@ -2848,6 +2899,8 @@ public final class LiveSettlement implements AutoCloseable {
             if (child == null || !child.isAlive()) { cancel(resident, entity, "Care recipient unavailable; food retained"); return; }
             resident.target = Pos.of(child.getBlockPos());
         }
+        // Eating carried food belongs to this body, not the acceptance position or a container.
+        if (resident.task.equals("AGENT_EAT_CARRIED")) resident.target = Pos.of(entity.getBlockPos());
         BlockPos target = resident.target.block();
         if (!world.isChunkLoaded(target)) { cancel(resident, entity, "Target chunk unloaded"); return; }
         if (resident.task.equals("AGENT_MOVE") && !LiveAgentMovement.walkableCell(world, target)) {
@@ -2893,6 +2946,7 @@ public final class LiveSettlement implements AutoCloseable {
             case "AGENT_CRAFT" -> 24;
             case "MINE", "AGENT_MINE" -> miningDuration(resident, target);
             case "AGENT_EQUIP" -> 1;
+            case "AGENT_EAT_CARRIED" -> AgentFood.WORK_TICKS;
             case "TILL", "AGENT_TILL" -> 20;
             default -> 12;
         };
@@ -3468,6 +3522,19 @@ public final class LiveSettlement implements AutoCloseable {
                 clear(worker);
                 commit(next, List.of(change(new LiveEcology.Change(target, before, after))));
             }
+            case "AGENT_EAT_CARRIED" -> {
+                String item = resident.material;
+                if (!AgentFood.supported(item) || resident.cargo.getOrDefault(item, 0) < 1) {
+                    cancel(resident, entity, "Selected carried food is no longer available"); return;
+                }
+                Data next = copyData(); Resident worker = next.residents.get(index);
+                add(worker.cargo, item, -1); add(next.consumed, item, 1);
+                worker.hunger = Math.max(0, worker.hunger - AgentFood.hungerReduction(item));
+                event(next, resident.id + " ate 1 carried " + item);
+                clear(worker);
+                // Cargo, need effect, ledger and terminal own experience share one durable after-state.
+                commit(next, List.of());
+            }
             case "EAT" -> {
                 if (!target.equals(stockpile()) && (data.relocation == null || !data.relocation.phase.equals("HAUL")
                         || !target.equals(data.relocation.target.block()))) { cancel(resident, entity, "Food store changed"); return; }
@@ -3475,7 +3542,7 @@ public final class LiveSettlement implements AutoCloseable {
                 DefaultedList<ItemStack> after = copy(before);
                 String item = counts(before).getOrDefault(BREAD, 0) > 0 ? BREAD
                         : counts(before).getOrDefault(BERRY, 0) > 0 ? BERRY : APPLE;
-                if (!remove(after, item, 1)) { cancel(resident, entity, "Food already consumed by another resident"); return; }
+                if (!remove(after, item, 1)) { cancel(resident, entity, "No edible food remains in this stockpile"); return; }
                 Data next = copyData();
                 Resident worker = next.residents.get(index);
                 worker.hunger = Math.max(0, worker.hunger - (item.equals(BREAD) ? 50 : 35));
@@ -3665,6 +3732,7 @@ public final class LiveSettlement implements AutoCloseable {
     }
 
     private boolean nearWork(LiveResident entity, String task, BlockPos target) {
+        if (task.equals("AGENT_EAT_CARRIED")) return true;
         if (task.equals("AGENT_MOVE")) return LiveAgentMovement.reached(entity, target);
         return entity.nearAvoiding(target, workReach(task), constructionObstacles(task, target));
     }
@@ -4318,7 +4386,7 @@ public final class LiveSettlement implements AutoCloseable {
         Data data = JSON.fromJson(json, Data.class); validate(data); return data;
     }
     private static void validate(Data data) {
-        if (data == null || data.version != 17 || data.needs == null || data.dimension == null || data.stockpile == null || data.origin == null || data.tick < 0
+        if (data == null || data.version != 18 || data.needs == null || data.dimension == null || data.stockpile == null || data.origin == null || data.tick < 0
                 || data.lastDevelopmentPlanTick < 0 || data.lastDevelopmentPlanTick > data.tick || data.autonomousDevelopment && !data.developing
                 || data.residents == null || data.residents.isEmpty() || data.residents.size() > LiveSociety.MAX_PEOPLE
                 || data.shelterBlocks == null || data.built == null || data.agentBlocks == null || data.agentBlocks.size() > 256 || data.replantSites == null || data.history == null
@@ -4334,7 +4402,7 @@ public final class LiveSettlement implements AutoCloseable {
         for (Resident resident : data.residents) {
             if (resident == null || resident.id == null || !ids.add(resident.id) || resident.cargo == null || resident.tools == null
                     || resident.task == null || resident.lastDecision == null
-                    || !Set.of("IDLE", "AGENT_MOVE", "AGENT_WITHDRAW", "AGENT_CRAFT", "AGENT_PLACE", "AGENT_EQUIP", "AGENT_MINE", "AGENT_TILL", "AGENT_PLANT", "WOOD", "BERRIES", "LEAVES", "DEPOSIT", "TAKE_LOG", "TAKE_SAPLING", "BUILD", "PLANT", "EAT", "DRINK", "REST",
+                    || !Set.of("IDLE", "AGENT_MOVE", "AGENT_WITHDRAW", "AGENT_CRAFT", "AGENT_PLACE", "AGENT_EQUIP", "AGENT_MINE", "AGENT_TILL", "AGENT_PLANT", "AGENT_EAT_CARRIED", "WOOD", "BERRIES", "LEAVES", "DEPOSIT", "TAKE_LOG", "TAKE_SAPLING", "BUILD", "PLANT", "EAT", "DRINK", "REST",
                     "TAKE_RECIPE", "CRAFT", "TAKE_HOE", "TAKE_AXE", "TAKE_BUILD", "BUILD_EXTRA", "TAKE_SEED", "PLANT_WHEAT", "TILL", "WHEAT", "SEEDS",
                     "TAKE_MOVE_BUILD", "PLACE_MOVE_BUILD", "HAUL_TAKE", "HAUL_DEPOSIT", "ARRIVE", "TAKE_PICKAXE", "MINE",
                     "TAKE_TOOL", "TAKE_FURNACE", "PLACE_FURNACE", "TAKE_CHILD_FOOD", "FEED_CHILD", "CHILD_FOLLOW", "FLEE", "TAKE_ESTATE",
@@ -4382,7 +4450,7 @@ public final class LiveSettlement implements AutoCloseable {
     }
     private record BuildCell(Pos position, String block, String material, String project) { }
     private static final class Data {
-        int version = 17;
+        int version = 18;
         String controller = "BASELINE", controllerId = "baseline";
         boolean personalLearningEnabled;
         boolean autonomousDevelopment;

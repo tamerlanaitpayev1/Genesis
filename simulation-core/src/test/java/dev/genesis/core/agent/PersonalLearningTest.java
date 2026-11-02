@@ -193,7 +193,7 @@ class PersonalLearningTest {
                 Collections.nCopies(contract.featureCount(), .15), null, ""));
         var invalid = new ArrayList<>(trial.initial().residual()); invalid.set(0, Double.NaN);
         assertThrows(IllegalArgumentException.class, () -> new PersonalLearning.State("alice", contract, 0, 0, 0, PersonalLearning.Status.ACTIVE, invalid, null, ""));
-        assertThrows(IllegalArgumentException.class, () -> new PersonalLearning.Contract(2, contract.baseHash(), contract.featureHash(), 257, PersonalLearning.RULE_HASH));
+        assertThrows(IllegalArgumentException.class, () -> new PersonalLearning.Contract(2, contract.baseHash(), contract.featureHash(), PersonalLearning.MAX_FEATURES + 1, PersonalLearning.RULE_HASH));
         assertFalse(PersonalLearning.compatible(new PersonalLearning.Contract(2, contract.baseHash(), contract.featureHash(), contract.featureCount(), "0".repeat(64))));
     }
 

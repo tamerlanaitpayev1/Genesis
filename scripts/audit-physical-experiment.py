@@ -486,7 +486,7 @@ class TelemetryAudit:
         return self.result
 
 
-# Pinned schema 11..17 evidence contracts. Older action/task domains remain frozen.
+# Pinned schema 11..18 evidence contracts. Older action/task domains remain frozen.
 # These validate recorded claims, never world authority or learned farming behavior.
 AGENT_TOOL_USES = {'minecraft:' + tier + '_' + kind: uses
                   for tier, uses in (('wooden', 59), ('stone', 131), ('iron', 250))
@@ -652,21 +652,26 @@ def agent_action(value, version, observed_positions, label):
         kinds.add('EQUIP')
     if version >= 15:
         kinds.add('TILL')
+    if version >= 18:
+        kinds.add('EAT_CARRIED')
     kind = value['kind']
     require(type(kind) is str and kind in kinds, label + ': unknown action kind for schema')
     target = value['target']
     required_target = kind in {'MOVE', 'HARVEST', 'DRINK', 'EAT', 'DEPOSIT', 'WITHDRAW', 'PLACE', 'TILL'}
     if target is not None:
-        require(kind not in {'WAIT', 'CANCEL', 'REST', 'EQUIP'}, label + ': unexpected target')
+        require(kind not in {'WAIT', 'CANCEL', 'REST', 'EQUIP', 'EAT_CARRIED'}, label + ': unexpected target')
         require(agent_position(target, label + '.target') in observed_positions, label + ': target was not observed')
     else:
         require(not required_target, label + ': missing action target')
     count = integer(value['count'], label + '.count', 0, 64)
-    if kind in {'WITHDRAW', 'CRAFT', 'PLACE', 'EQUIP'}:
+    if kind in {'WITHDRAW', 'CRAFT', 'PLACE', 'EQUIP', 'EAT_CARRIED'}:
         item = agent_resource(value['resourceId'], label + '.resourceId')
         require(count >= 1 if kind == 'WITHDRAW' else count == 1, label + ': invalid operation count')
         if kind == 'EQUIP':
             require(item in AGENT_TOOL_USES, label + ': unsupported equipped tool')
+        if kind == 'EAT_CARRIED':
+            require(item in {'minecraft:bread', 'minecraft:sweet_berries', 'minecraft:apple'},
+                    label + ': unsupported carried food')
     else:
         require(value['resourceId'] == '' and count == 0, label + ': unexpected action parameters')
 
@@ -714,11 +719,11 @@ def personal_digest(value, label, empty=False):
             label + ': expected canonical digest')
 
 
-def personal_contract(value, label):
+def personal_contract(value, label, schema=16):
     """Shape only; unknown rule/feature/base hashes are not made executable by this audit."""
     agent_object(value, ('modelVersion', 'baseHash', 'featureHash', 'featureCount', 'ruleHash'), label)
     integer(value['modelVersion'], label + '.modelVersion', 1, 16)
-    integer(value['featureCount'], label + '.featureCount', 1, 256)
+    integer(value['featureCount'], label + '.featureCount', 1, 320 if schema >= 18 else 256)
     for field in ('baseHash', 'featureHash', 'ruleHash'):
         personal_digest(value[field], label + '.' + field)
     return value
@@ -736,7 +741,7 @@ def personal_number(value, label, bound):
 
 
 def personal_vector(value, count, label, residual=False):
-    agent_list(value, 256, label)
+    agent_list(value, 320, label)
     require(len(value) == count, label + ': vector length differs from contract')
     total = 0.0
     for index, item in enumerate(value):
@@ -744,7 +749,7 @@ def personal_vector(value, count, label, residual=False):
     require(not residual or total <= .15 + 1e-12, label + ': residual exceeds L1 bound')
 
 
-def personal_state(value, resident, tick, label):
+def personal_state(value, resident, tick, label, schema=16):
     """Strict saved v1 shape and exact own episode evidence; never evaluate the reward rule."""
     if value is None:
         return
@@ -752,7 +757,7 @@ def personal_state(value, resident, tick, label):
                          'status', 'residual', 'pending', 'lastUpdateHash'), label)
     integer(value['version'], label + '.version', 1, 1)
     require(type(value['ownerId']) is str and value['ownerId'] == resident['id'], label + ': personal owner mismatch')
-    contract = personal_contract(value['contract'], label + '.contract')
+    contract = personal_contract(value['contract'], label + '.contract', schema)
     revision = integer(value['revision'], label + '.revision')
     resolved = integer(value['lastResolvedSequence'], label + '.lastResolvedSequence', 0, resident['agentSequence'])
     updates = integer(value['updates'], label + '.updates', 0, 10_000)
@@ -777,7 +782,7 @@ def personal_state(value, resident, tick, label):
     agent_object(pending, ('receipt', 'acceptedBody'), path)
     receipt = agent_object(pending['receipt'], ('ownerId', 'contract', 'expectedRevision', 'sequence',
         'observedBody', 'action', 'features', 'baseScore'), path + '.receipt')
-    personal_contract(receipt['contract'], path + '.receipt.contract')
+    personal_contract(receipt['contract'], path + '.receipt.contract', schema)
     require(type(receipt['ownerId']) is str and receipt['ownerId'] == value['ownerId']
             and receipt['contract'] == contract, path + ': foreign receipt owner/contract')
     expected = integer(receipt['expectedRevision'], path + '.receipt.expectedRevision', 0, 2**63 - 2)
@@ -796,7 +801,7 @@ def personal_state(value, resident, tick, label):
     episode = next((item for item in episodes if item['sequence'] == sequence), None)
     require(episode is not None, path + ': exact pending personal episode missing')
     positions = {agent_position(block['position'], path + '.observedPosition') for block in episode['before']['blocks']}
-    agent_action(receipt['action'], 16, positions, path + '.receipt.action')
+    agent_action(receipt['action'], schema, positions, path + '.receipt.action')
     require(episode['controllerId'] == personal_controller(contract) and episode['action'] == receipt['action']
             and episode['before']['body'] == before and episode['accepted'] == accepted,
             path + ': receipt differs from accepted own physical evidence')
@@ -918,7 +923,8 @@ def agent_domain(state, label):
             require((field in resident) == (version >= introduced), path + ': ' + field + ' requires schema' + str(introduced))
         task = resident.get('task', '')
         task_version = {'AGENT_MOVE': 11, 'AGENT_WITHDRAW': 12, 'AGENT_CRAFT': 12, 'AGENT_PLACE': 12,
-                        'AGENT_EQUIP': 14, 'AGENT_MINE': 14, 'AGENT_TILL': 15, 'AGENT_PLANT': 15}
+                        'AGENT_EQUIP': 14, 'AGENT_MINE': 14, 'AGENT_TILL': 15, 'AGENT_PLANT': 15,
+                        'AGENT_EAT_CARRIED': 18}
         if isinstance(task, str) and task.startswith('AGENT_'):
             require(task in task_version and version >= task_version[task], path + ': task absent from schema')
             require(state['controller'] == 'AGENT' and resident['decisionSource'] == 'AGENT', path + ': missing agent provenance')
@@ -933,7 +939,7 @@ def agent_domain(state, label):
         if resident['health'] == 0:
             require(task in ('', 'IDLE') and resident['actionResult'] != 'ACCEPTED', path + ': deceased resident has active action')
         if version >= 12:
-            operations = {'AGENT_WITHDRAW', 'AGENT_CRAFT', 'AGENT_PLACE', 'AGENT_EQUIP', 'AGENT_PLANT'}
+            operations = {'AGENT_WITHDRAW', 'AGENT_CRAFT', 'AGENT_PLACE', 'AGENT_EQUIP', 'AGENT_PLANT', 'AGENT_EAT_CARRIED'}
             integer(resident['agentCount'], path + '.agentCount', 1 if task in operations else 0,
                     64 if task == 'AGENT_WITHDRAW' else 1 if task in operations else 0)
         if task in task_version:
@@ -945,6 +951,11 @@ def agent_domain(state, label):
                 require(resident.get('material') in AGENT_PLACED_BLOCKS, path + ': unsupported placement material')
             if task == 'AGENT_EQUIP':
                 require(resident.get('material') in AGENT_TOOL_USES, path + ': unsupported equipped material')
+            if task == 'AGENT_EAT_CARRIED':
+                require(resident.get('material') in {'minecraft:bread', 'minecraft:sweet_berries', 'minecraft:apple'},
+                        path + ': unsupported carried food')
+                require(resident.get('cargo', {}).get(resident['material'], 0) >= 1,
+                        path + ': active carried-food operation lacks its owned food')
             if task == 'AGENT_CRAFT':
                 recipe = agent_resource(resident.get('recipe'), path + '.recipe')
                 require(recipe != 'genesis:sawn_planks' and not recipe.startswith('genesis:smelt_'),
@@ -953,7 +964,7 @@ def agent_domain(state, label):
             agent_experience(resident['agentExperience'], resident, state['tick'], version, path + '.agentExperience')
         if version >= 16:
             personal = resident['personalLearning']
-            personal_state(personal, resident, state['tick'], path + '.personalLearning')
+            personal_state(personal, resident, state['tick'], path + '.personalLearning', version)
             if learning_enabled and resident['health'] > 0:
                 require(personal is not None and personal_controller(personal['contract']) == state['controllerId'],
                         path + ': enabled living owner lacks matching recorded personal contract')
@@ -964,11 +975,30 @@ def agent_domain(state, label):
             spatial_memory(resident['spatialMemory'], resident, state['tick'], path + '.spatialMemory')
         if version >= 15 and task in ('AGENT_TILL', 'AGENT_PLANT'):
             agent_farming_operation(state, resident, path)
+        if version >= 18 and task == 'AGENT_EAT_CARRIED':
+            agent_carried_food_operation(state, resident, path)
         if version >= 14:
             agent_witness(resident['witnessMemory'], resident['id'], state['tick'], path + '.witnessMemory')
             burden = agent_object(resident['environmentalBurden'], ('version', 'load'), path + '.environmentalBurden')
             integer(burden['version'], path + '.environmentalBurden.version', 1, 1)
             integer(burden['load'], path + '.environmentalBurden.load', 0, 24000)
+
+
+def agent_carried_food_operation(state, resident, label):
+    """Require the actual accepted own item; this audit never authorizes an operation."""
+    material = resident['material']
+    require(resident.get('destination') is None, label + ': own food cannot target a destination')
+    episodes = resident['agentExperience']['episodes']
+    require(bool(episodes), label + ': own food lacks accepted experience')
+    episode = episodes[-1]
+    require(episode['result'] == 'ACCEPTED' and resident['actionResult'] == 'ACCEPTED'
+            and episode['controllerId'] == state['controllerId']
+            and episode['sequence'] == resident['agentSequence'], label + ': own food acceptance mismatch')
+    require(episode['action'] == dict(kind='EAT_CARRIED', target=None, resourceId=material, count=1),
+            label + ': own food differs from accepted action')
+    require(episode['before']['body']['cargo'].get(material, 0) >= 1
+            and episode['accepted']['cargo'].get(material, 0) >= 1,
+            label + ': own food was not owned when observed and accepted')
 
 
 def agent_transition(previous, current, label):
@@ -1015,7 +1045,7 @@ def agent_transition(previous, current, label):
 
 def snapshot_metrics(state, label):
     require(isinstance(state, dict), label + ': snapshot must be an object')
-    integer(state.get('version'), label + '.version', 7, 17)
+    integer(state.get('version'), label + '.version', 7, 18)
     integer(state.get('tick'), label + '.tick')
     boolean(state.get('paused'), label + '.paused')
     require(state['version'] != 7 or 'needs' not in state, label + ': schema7 cannot contain a needs profile')

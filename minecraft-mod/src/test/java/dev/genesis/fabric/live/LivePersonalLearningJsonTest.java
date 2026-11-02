@@ -142,7 +142,7 @@ class LivePersonalLearningJsonTest {
         }
         for (String wrong : List.of("\"1\"", "true", "1.5", "0", "2", "2147483648"))
             invalid(value -> value.add("version", JsonParser.parseString(wrong)));
-        invalid(value -> value.getAsJsonObject("contract").addProperty("featureCount", 257));
+        invalid(value -> value.getAsJsonObject("contract").addProperty("featureCount", PersonalLearning.MAX_FEATURES + 1));
         invalid(value -> value.getAsJsonObject("contract").addProperty("modelVersion", 17));
         invalid(value -> value.addProperty("updates", 10001));
         invalid(value -> value.addProperty("status", "UNKNOWN"));

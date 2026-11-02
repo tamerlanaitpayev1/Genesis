@@ -34,6 +34,10 @@ sourceSets {
     }
 }
 
+// The renewal parity helper belongs to experiments, visible only to the separate test mod.
+dependencies {
+    gametestImplementation project(':experiments')
+}
 // Fabric API 2.0.5 does not offer a headless test-name filter. For focused runs, select
 // complete test classes in the copied test-mod manifest; never edit the source manifest.
 // Example: -PgameTestFilter=RelocationGameTests (comma-separated simple or full names).
@@ -42,6 +46,18 @@ tasks.named('processGametestResources') {
     inputs.property 'gameTestFilter', classFilter
     inputs.property 'v3TrialModel', providers.gradleProperty('v3TrialModel').orElse('')
     inputs.property 'v3TrialSha256', providers.gradleProperty('v3TrialSha256').orElse('')
+    inputs.property 'v4TrialModel', providers.gradleProperty('v4TrialModel').orElse('')
+    inputs.property 'v4TrialSha256', providers.gradleProperty('v4TrialSha256').orElse('')
+    inputs.property 'v4TrialZeroModel', providers.gradleProperty('v4TrialZeroModel').orElse('')
+    inputs.property 'v4TrialZeroSha256', providers.gradleProperty('v4TrialZeroSha256').orElse('')
+    inputs.property 'v5TrialZeroModel', providers.gradleProperty('v5TrialZeroModel').orElse('')
+    inputs.property 'v5TrialZeroSha256', providers.gradleProperty('v5TrialZeroSha256').orElse('')
+    inputs.property 'v5TrialZeroProvenance', providers.gradleProperty('v5TrialZeroProvenance').orElse('')
+    inputs.property 'v5TrialZeroProvenanceSha256', providers.gradleProperty('v5TrialZeroProvenanceSha256').orElse('')
+    inputs.property 'v5TrialSuffixModel', providers.gradleProperty('v5TrialSuffixModel').orElse('')
+    inputs.property 'v5TrialSuffixSha256', providers.gradleProperty('v5TrialSuffixSha256').orElse('')
+    inputs.property 'v5TrialSuffixProvenance', providers.gradleProperty('v5TrialSuffixProvenance').orElse('')
+    inputs.property 'v5TrialSuffixProvenanceSha256', providers.gradleProperty('v5TrialSuffixProvenanceSha256').orElse('')
     doLast {
         def manifest = new groovy.json.JsonSlurper().parse(file('src/gametest/resources/fabric.mod.json'), 'UTF-8')
         def registered = manifest.entrypoints['fabric-gametest'] as List<String>
@@ -56,6 +72,51 @@ tasks.named('processGametestResources') {
                     throw new GradleException('Optional v3 comparison requires explicit v3TrialModel and lowercase64-character v3TrialSha256')
                 // Optional source is never selected by a default run and never enters the source manifest.
                 registered = registered + [optionalTrial]
+            }
+            def optionalV4Trial = 'dev.genesis.fabric.live.V4NativeComparisonTrialGameTests'
+            if (requested.any { it == optionalV4Trial || optionalV4Trial.endsWith('.' + it) }) {
+                def candidateFile = providers.gradleProperty('v4TrialModel').orElse('').get()
+                def candidateSha = providers.gradleProperty('v4TrialSha256').orElse('').get()
+                def zeroFile = providers.gradleProperty('v4TrialZeroModel').orElse('').get()
+                def zeroSha = providers.gradleProperty('v4TrialZeroSha256').orElse('').get()
+                if (candidateFile.trim().isEmpty() || !(candidateSha ==~ /[0-9a-f]{64}/)
+                        || zeroFile.trim().isEmpty() || !(zeroSha ==~ /[0-9a-f]{64}/))
+                    throw new GradleException('Optional v4 protocol3 requires explicit v4TrialModel/v4TrialSha256 and v4TrialZeroModel/v4TrialZeroSha256')
+                registered = registered + [optionalV4Trial]
+            }
+            def optionalV5Diagnostic = 'dev.genesis.fabric.live.V5NativeMatchedDiagnosticGameTests'
+            if (requested.any { it == optionalV5Diagnostic || optionalV5Diagnostic.endsWith('.' + it) }) {
+                ['Zero', 'Suffix'].each { family ->
+                    ['Model', 'Provenance'].each { key ->
+                        if (providers.gradleProperty("v5Trial${family}${key}").orElse('').get().trim().isEmpty())
+                            throw new GradleException("Optional V5 diagnostic requires v5Trial${family}${key}")
+                    }
+                    ['Sha256', 'ProvenanceSha256'].each { key ->
+                        if (!(providers.gradleProperty("v5Trial${family}${key}").orElse('').get() ==~ /[0-9a-f]{64}/))
+                            throw new GradleException("Optional V5 diagnostic requires exact lowercase v5Trial${family}${key}")
+                    }
+                }
+                registered = registered + [optionalV5Diagnostic]
+            }
+            def optionalP3Parity = 'dev.genesis.fabric.live.BerryRenewalNativeParityGameTests'
+            if (requested.any { it == optionalP3Parity || optionalP3Parity.endsWith('.' + it) }) {
+                if (requested.size() != 1)
+                    throw new GradleException('P3 native parity temporarily owns randomTickSpeed in its disposable test world and must run alone')
+                registered = registered + [optionalP3Parity]
+            }
+            // Insert beside optionalP3Parity, before requested.each, in processGametestResources.
+            // Keep every existing selector, provenance input and runtime argument unchanged.
+            def optionalNaturalEligibility = 'dev.genesis.fabric.experiment.NaturalGrowthEligibilityGameTests'
+            if (requested.any { it == optionalNaturalEligibility || optionalNaturalEligibility.endsWith('.' + it) }) {
+                if (requested.size() != 1)
+                    throw new GradleException('Native growth eligibility temporarily owns the mock player, chunk ticket and test-world settings; it must run alone')
+                registered = registered + [optionalNaturalEligibility]
+            }
+            def optionalOwnedObserver = 'dev.genesis.fabric.experiment.OwnedObserverLifecycleGameTests'
+            if (requested.any { it == optionalOwnedObserver || optionalOwnedObserver.endsWith('.' + it) }) {
+                if (requested.size() != 1)
+                    throw new GradleException('Owned observer lifecycle temporarily owns player/ticket/test-world settings and must run alone')
+                registered = registered + [optionalOwnedObserver]
             }
             requested.each { name ->
                 if (name.isEmpty() || !registered.any { it == name || it.endsWith('.' + name) }) {
@@ -73,6 +134,8 @@ tasks.named('processGametestResources') {
 
 // Capture the Gradle project before entering Loom's run DSL, where rootProject is a boolean.
 def v3TrialProjectRoot = rootProject.projectDir.canonicalPath
+def v4TrialProjectRoot = rootProject.projectDir.canonicalPath
+def v5TrialProjectRoot = rootProject.projectDir.canonicalPath
 loom {
     mods {
         genesis { sourceSet sourceSets.main }
@@ -105,6 +168,33 @@ loom {
                 vmArg "-Dgenesis.v3Trial.projectRoot=${v3TrialProjectRoot}"
                 vmArg "-Dgenesis.v3Trial.model=${candidateFile}"
                 vmArg "-Dgenesis.v3Trial.sha256=${candidateSha}"
+            }
+            def optionalV4Trial = 'dev.genesis.fabric.live.V4NativeComparisonTrialGameTests'
+            if (selectedClasses.any { it == optionalV4Trial || optionalV4Trial.endsWith('.' + it) }) {
+                def candidateFile = providers.gradleProperty('v4TrialModel').orElse('').get()
+                def candidateSha = providers.gradleProperty('v4TrialSha256').orElse('').get()
+                def zeroFile = providers.gradleProperty('v4TrialZeroModel').orElse('').get()
+                def zeroSha = providers.gradleProperty('v4TrialZeroSha256').orElse('').get()
+                if (candidateFile.trim().isEmpty() || !(candidateSha ==~ /[0-9a-f]{64}/)
+                        || zeroFile.trim().isEmpty() || !(zeroSha ==~ /[0-9a-f]{64}/))
+                    throw new GradleException('Optional v4 protocol3 requires explicit v4TrialModel/v4TrialSha256 and v4TrialZeroModel/v4TrialZeroSha256')
+                vmArg "-Dgenesis.v4Trial.projectRoot=${v4TrialProjectRoot}"
+                vmArg "-Dgenesis.v4Trial.model=${candidateFile}"
+                vmArg "-Dgenesis.v4Trial.sha256=${candidateSha}"
+                vmArg "-Dgenesis.v4Trial.zeroModel=${zeroFile}"
+                vmArg "-Dgenesis.v4Trial.zeroSha256=${zeroSha}"
+            }
+            def optionalV5Diagnostic = 'dev.genesis.fabric.live.V5NativeMatchedDiagnosticGameTests'
+            if (selectedClasses.any { it == optionalV5Diagnostic || optionalV5Diagnostic.endsWith('.' + it) }) {
+                vmArg "-Dgenesis.v5Trial.projectRoot=${v5TrialProjectRoot}"
+                ['Zero', 'Suffix'].each { family ->
+                    ['Model', 'Sha256', 'Provenance', 'ProvenanceSha256'].each { key ->
+                        def value = providers.gradleProperty("v5Trial${family}${key}").orElse('').get()
+                        if (value.trim().isEmpty() || key.endsWith('Sha256') && !(value ==~ /[0-9a-f]{64}/))
+                            throw new GradleException("Optional V5 diagnostic requires explicit v5Trial${family}${key}")
+                        vmArg "-Dgenesis.v5Trial.${family.toLowerCase()}${key}=${value}"
+                    }
+                }
             }
             // Optional reproducible constraints for headless performance checks. These do not
             // change a player's launcher or impose a heap limit on an installed client mod.

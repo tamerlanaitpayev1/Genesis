@@ -37,7 +37,7 @@ class LiveSpatialDeathUpgradeTest {
             var source = legacy16(); death(source, biography); var original = source.deepCopy();
             var upgraded = LiveSnapshotValidator.upgrade(source);
             assertEquals(original, source, "Migration mutated the caller's old-schema record");
-            assertEquals(17, upgraded.get("version").getAsInt());
+            assertEquals(18, upgraded.get("version").getAsInt());
             assertEquals(AgentSpatialMemory.terminate(AgentSpatialMemory.empty(OWNER, SEQUENCE)), memory(upgraded));
             assertEquals(AgentSpatialMemory.empty(OTHER, 3), LiveAgentSpatialMemoryJson.read(person(upgraded, OTHER).get("spatialMemory")));
             var oldDomain = upgraded.deepCopy(); oldDomain.addProperty("version", 16);
@@ -101,8 +101,8 @@ class LiveSpatialDeathUpgradeTest {
                 state -> biography(state).addProperty("deathTick", TICK + 1),
                 state -> biography(state).addProperty("unknown", true),
                 state -> state.getAsJsonObject("society").getAsJsonArray("people").remove(0));
-        for (int version : List.of(16, 17)) for (boolean zeroHealth : List.of(false, true)) for (var edit : invalid) {
-            var source = version == 16 ? legacy16() : current(); death(source, true);
+        for (int version : List.of(16, 17, 18)) for (boolean zeroHealth : List.of(false, true)) for (var edit : invalid) {
+            var source = version == 16 ? legacy16() : current(); source.addProperty("version", version); death(source, true);
             if (zeroHealth) person(source, OWNER).addProperty("health", 0);
             edit.accept(source); var original = source.deepCopy();
             assertThrows(IllegalArgumentException.class, () -> LiveSnapshotValidator.upgrade(source));
@@ -123,8 +123,8 @@ class LiveSpatialDeathUpgradeTest {
 
     @Test
     void repairedDeathRemainsSealedAgainstLateLivingOutcomesAndAResurrectionRewrite() {
-        for (int version : List.of(16, 17)) for (boolean biography : List.of(false, true)) {
-            var source = version == 16 ? legacy16() : current(); death(source, biography);
+        for (int version : List.of(16, 17, 18)) for (boolean biography : List.of(false, true)) {
+            var source = version == 16 ? legacy16() : current(); source.addProperty("version", version); death(source, biography);
             var upgraded = LiveSnapshotValidator.upgrade(source); var sealed = memory(upgraded);
             assertTrue(sealed.dead());
             assertSame(sealed, AgentSpatialMemory.resolve(sealed, lateLivingOutcome(), TICK + 1, SEQUENCE + 1));
@@ -191,7 +191,7 @@ class LiveSpatialDeathUpgradeTest {
     private static JsonObject current() {
         var state = JsonParser.parseString("""
                 {
-                  "version":17,"personalLearningEnabled":false,"controller":"BASELINE","controllerId":"baseline","agentBlocks":[],
+                  "version":18,"personalLearningEnabled":false,"controller":"BASELINE","controllerId":"baseline","agentBlocks":[],
                   "needs":{"version":1,"profile":"LEGACY"},"dimension":"minecraft:overworld","stockpile":{"x":0,"y":64,"z":0},
                   "autonomousDevelopment":false,"lastDevelopmentPlanTick":0,
                   "quarryCenter":null,"sawmill":null,"smelter":null,"mechanicalPlan":null,

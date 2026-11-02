@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonNull;
 import dev.genesis.core.agent.AgentExperience;
+import dev.genesis.core.agent.AgentFood;
 import dev.genesis.core.agent.AgentSpatialMemory;
 import dev.genesis.core.agent.AgentPerception;
 import dev.genesis.core.agent.PersonalLearning;
@@ -73,7 +74,7 @@ public final class LiveSnapshotValidator {
     private static final Set<String> V12_TASKS = extended(V11_TASKS, "AGENT_WITHDRAW", "AGENT_CRAFT", "AGENT_PLACE");
     private static final Set<String> V14_TASKS = extended(V12_TASKS, "AGENT_EQUIP", "AGENT_MINE");
     private static final Set<String> V15_TASKS = extended(V14_TASKS, "AGENT_TILL", "AGENT_PLANT");
-    private static final Set<String> TASKS = V15_TASKS;
+    private static final Set<String> TASKS = extended(V15_TASKS, "AGENT_EAT_CARRIED");
     private static final Set<String> V15_ACTIONS = Set.of("WAIT", "CANCEL", "MOVE", "HARVEST", "DRINK", "EAT",
             "DEPOSIT", "REST", "WITHDRAW", "CRAFT", "PLACE", "EQUIP", "TILL");
     private static final Set<String> AGENT_PLANTS = Set.of("minecraft:wheat_seeds", "minecraft:sweet_berries", "minecraft:oak_sapling");
@@ -90,13 +91,13 @@ public final class LiveSnapshotValidator {
     private LiveSnapshotValidator() { }
 
     public static void validate(JsonObject state) {
-        validateSchema(state, 17);
+        validateSchema(state, 18);
     }
 
     /** Validates the original schema before adding defaults; never mutates the caller's document. */
     public static JsonObject upgrade(JsonObject state) {
         if (state == null) fail("state", "expected an object");
-        int version = (int) integer(state.get("version"), "version", 1, 17);
+        int version = (int) integer(state.get("version"), "version", 1, 18);
         validateSchema(state, version, true);
         JsonObject upgraded = state.deepCopy();
         if (version == 1) {
@@ -218,6 +219,8 @@ public final class LiveSnapshotValidator {
                 resident.add("spatialMemory", LiveAgentSpatialMemoryJson.migrate(resident, upgraded.get("tick").getAsLong()));
             }
         }
+        // Schema18 adds only an explicit carried-food action/task domain; old17 was checked first.
+        if (version <= 17) upgraded.addProperty("version", 18);
         // An authoritative saved death must close new memory before typed loading can spawn a body.
         // This is one-way repair only; owner, clocks, counters and all old shapes were checked above.
         for (JsonElement entry : upgraded.getAsJsonArray("residents")) {
@@ -319,8 +322,8 @@ public final class LiveSnapshotValidator {
                 else {
                     ownExperience = LiveAgentExperienceJson.read(resident.getAsJsonObject("agentExperience"), id,
                             state.get("tick").getAsLong(), resident.get("agentSequence").getAsLong());
-                    if (version == 15 && ownExperience.episodes().stream().anyMatch(episode -> !V15_ACTIONS.contains(episode.action().kind().name())))
-                        fail(path + ".agentExperience", "action absent from frozen schema15 domain");
+                    if (version <= 17 && ownExperience.episodes().stream().anyMatch(episode -> !V15_ACTIONS.contains(episode.action().kind().name())))
+                        fail(path + ".agentExperience", "action absent from frozen schema15..17 domain");
                 }
             }
             if (version >= 14) {
@@ -337,6 +340,9 @@ public final class LiveSnapshotValidator {
                 boolean dead = resident.get("health").getAsDouble() == 0;
                 var personal = LivePersonalLearningJson.read(resident.get("personalLearning"), id,
                         state.get("tick").getAsLong(), resident.get("agentSequence").getAsLong(), dead, ownExperience);
+                if (version <= 17 && personal != null && (personal.contract().featureCount() > 256
+                        || personal.pending() != null && !V15_ACTIONS.contains(personal.pending().receipt().action().kind().name())))
+                    fail(path + ".personalLearning", "personal evidence exceeds frozen schema16..17 domain");
                 if (learningEnabled && !dead) {
                     if (personal == null) fail(path + ".personalLearning", "enabled living resident requires its own recorded state");
                     if (!personal.contract().controllerId().equals(state.get("controllerId").getAsString()))
@@ -352,7 +358,7 @@ public final class LiveSnapshotValidator {
                     : version == 5 ? V5_TASKS : version == 6 ? V6_TASKS : version == 7 ? V7_TASKS
                     : version <= 9 ? V9_TASKS : version == 10 ? V10_TASKS
                     : version == 11 ? V11_TASKS : version <= 13 ? V12_TASKS : version == 14 ? V14_TASKS
-                    : version == 15 ? V15_TASKS : TASKS).contains(task)) fail(path + ".task", "unknown task");
+                    : version <= 17 ? V15_TASKS : TASKS).contains(task)) fail(path + ".task", "unknown task");
             position(resident.get("target"), path + ".target", true);
             position(resident.get("destination"), path + ".destination", true);
             if (!task.equals("IDLE") && resident.get("target").isJsonNull()) {
@@ -474,10 +480,10 @@ public final class LiveSnapshotValidator {
     private static void agentOperation(JsonObject state, JsonObject resident, String path, String task) {
         boolean withdraw = task.equals("AGENT_WITHDRAW"), craft = task.equals("AGENT_CRAFT"), place = task.equals("AGENT_PLACE"),
                 equip = task.equals("AGENT_EQUIP"), mine = task.equals("AGENT_MINE"),
-                till = task.equals("AGENT_TILL"), plant = task.equals("AGENT_PLANT");
-        integer(resident.get("agentCount"), path + ".agentCount", withdraw || craft || place || equip || plant ? 1 : 0,
-                withdraw ? 64 : craft || place || equip || plant ? 1 : 0);
-        if (!(withdraw || craft || place || equip || mine || till || plant)) return;
+                till = task.equals("AGENT_TILL"), plant = task.equals("AGENT_PLANT"), eatCarried = task.equals("AGENT_EAT_CARRIED");
+        integer(resident.get("agentCount"), path + ".agentCount", withdraw || craft || place || equip || plant || eatCarried ? 1 : 0,
+                withdraw ? 64 : craft || place || equip || plant || eatCarried ? 1 : 0);
+        if (!(withdraw || craft || place || equip || mine || till || plant || eatCarried)) return;
         if (!state.get("controller").getAsString().equals("AGENT"))
             fail("controller", "explicit agent operation requires the agent controller");
         if (!resident.get("decisionSource").getAsString().equals("AGENT"))
@@ -495,6 +501,25 @@ public final class LiveSnapshotValidator {
         }
         if (place && !AGENT_BLOCKS.contains(resident.get("material").getAsString()))
             fail(path + ".material", "unsupported agent placement material");
+        if (eatCarried) {
+            String material = resident.get("material").getAsString();
+            if (!AgentFood.supported(material) || !resident.getAsJsonObject("cargo").has(material)
+                    || resident.getAsJsonObject("cargo").get(material).getAsInt() < 1
+                    || !resident.get("destination").isJsonNull())
+                fail(path + ".material", "carried eating requires one own supported food and no destination");
+            var memory = LiveAgentExperienceJson.read(resident.getAsJsonObject("agentExperience"),
+                    resident.get("id").getAsString(), state.get("tick").getAsLong(), resident.get("agentSequence").getAsLong());
+            if (memory.episodes().isEmpty()) fail(path + ".agentExperience", "carried eating requires its accepted own action");
+            var episode = memory.episodes().getLast(); var action = episode.action();
+            if (!episode.result().equals("ACCEPTED") || !resident.get("actionResult").getAsString().equals("ACCEPTED")
+                    || !episode.controllerId().equals(state.get("controllerId").getAsString())
+                    || episode.sequence() != resident.get("agentSequence").getAsLong()
+                    || action.kind() != dev.genesis.core.agent.WorldAgentProtocol.Kind.EAT_CARRIED
+                    || action.target() != null || !action.resourceId().equals(material) || action.count() != 1
+                    || episode.before().body().cargo().getOrDefault(material, 0) < 1
+                    || episode.accepted().cargo().getOrDefault(material, 0) < 1)
+                fail(path + ".agentExperience", "carried eating contradicts its accepted own food observation");
+        }
         if (till || plant) {
             Position target = position(resident.get("target"), path + ".target", false);
             Position companion = position(resident.get("destination"), path + ".destination", false);
@@ -748,7 +773,7 @@ public final class LiveSnapshotValidator {
         }
         boolean needsMaterial = Set.of("TAKE_BUILD", "BUILD_EXTRA", "TAKE_SEED", "PLANT_WHEAT",
                 "TAKE_MOVE_BUILD", "PLACE_MOVE_BUILD", "TAKE_TOOL", "TAKE_MECHANICAL", "PLACE_MECHANICAL",
-                "AGENT_WITHDRAW", "AGENT_PLACE", "AGENT_PLANT", "AGENT_EQUIP").contains(task);
+                "AGENT_WITHDRAW", "AGENT_PLACE", "AGENT_PLANT", "AGENT_EQUIP", "AGENT_EAT_CARRIED").contains(task);
         JsonElement material = resident.get("material");
         if (material.isJsonNull()) {
             if (needsMaterial) fail(path + ".material", "task requires a material");

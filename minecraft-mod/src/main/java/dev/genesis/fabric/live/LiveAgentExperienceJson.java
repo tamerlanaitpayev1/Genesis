@@ -32,12 +32,12 @@ public final class LiveAgentExperienceJson {
     }
 
     public static AgentExperience.State read(JsonObject json, String ownerId, long tick, long sequence) {
-        return read(json, ownerId, tick, sequence, 15);
+        return read(json, ownerId, tick, sequence, 18);
     }
 
     /** Shared exact current evidence shapes; personal receipts retain bodies/actions, never a synthetic scene. */
     static AgentExperience.Body readCurrentBody(JsonElement value) { return body(value, false); }
-    static AgentExperience.Action readCurrentAction(JsonElement value) { return action(value, 15); }
+    static AgentExperience.Action readCurrentAction(JsonElement value) { return action(value, 18); }
 
     /** Same evidence fields, frozen twelve-action domain: schema14 never accepted TILL. */
     public static void validate14(JsonObject json, String ownerId, long tick, long sequence) {
@@ -92,7 +92,9 @@ public final class LiveAgentExperienceJson {
                 ? Set.of("WAIT", "CANCEL", "MOVE", "REST", "DRINK", "EAT", "DEPOSIT", "WITHDRAW", "CRAFT", "PLACE", "HARVEST")
                 : protocolVersion == 14
                 ? Set.of("WAIT", "CANCEL", "MOVE", "REST", "DRINK", "EAT", "DEPOSIT", "WITHDRAW", "CRAFT", "PLACE", "HARVEST", "EQUIP")
-                : Set.of("WAIT", "CANCEL", "MOVE", "REST", "DRINK", "EAT", "DEPOSIT", "WITHDRAW", "CRAFT", "PLACE", "HARVEST", "EQUIP", "TILL");
+                : protocolVersion <= 17
+                ? Set.of("WAIT", "CANCEL", "MOVE", "REST", "DRINK", "EAT", "DEPOSIT", "WITHDRAW", "CRAFT", "PLACE", "HARVEST", "EQUIP", "TILL")
+                : Set.of("WAIT", "CANCEL", "MOVE", "REST", "DRINK", "EAT", "DEPOSIT", "WITHDRAW", "CRAFT", "PLACE", "HARVEST", "EQUIP", "TILL", "EAT_CARRIED");
         if (!kinds.contains(string(value.get("kind")))) throw invalid("action absent from schema " + protocolVersion);
         return new AgentExperience.Action(WorldAgentProtocol.Kind.valueOf(string(value.get("kind"))),
                 value.get("target").isJsonNull() ? null : position(value.get("target")),

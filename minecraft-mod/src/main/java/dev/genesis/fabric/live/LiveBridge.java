@@ -199,6 +199,7 @@ public final class LiveBridge implements ModInitializer {
                                     .then(literal("v1").executes(context -> configureLocalController(context.getSource(), 1)))
                                     .then(literal("v2").executes(context -> configureLocalController(context.getSource(), 2)))
                                     .then(literal("v3").executes(context -> configureLocalController(context.getSource(), 3)))
+                                    .then(literal("v4").executes(context -> configureLocalController(context.getSource(), 4)))
                                     .then(literal("status").executes(context -> controllerStatus(context.getSource())))
                                     .then(literal("stop").executes(context -> stopLocalController(context.getSource()))))
                             .then(literal("agent").then(argument("controllerId", StringArgumentType.word())

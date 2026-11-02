@@ -107,6 +107,48 @@ class PhysicalAuditTest(unittest.TestCase):
         after['residents'][0]['spatialMemory']['cells'] = [dict(position=dict(x=0, y=64, z=0), lastSeenTick=20, visitCount=1)]
         with self.assertRaises(ValueError): audit.agent_transition(before, after, 'invented17')
 
+    def test_schema18_carried_food_is_explicit_and_cannot_be_injected_into_old_action_domains(self):
+        action = dict(kind='EAT_CARRIED', target=None, resourceId='minecraft:sweet_berries', count=1)
+        audit.agent_action(action, 18, set(), 'own-food')
+        for version in (13, 14, 15, 16, 17):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                audit.agent_action(action, version, set(), 'old-schema')
+        for change in (dict(resourceId='minecraft:coal'), dict(resourceId=''), dict(count=0), dict(count=2),
+                       dict(target=dict(x=0, y=64, z=0))):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                audit.agent_action(dict(action, **change), 18, {(0, 64, 0)}, 'bad-own-food')
+
+    def test_schema18_large_private_vector_does_not_expand_frozen_schema17(self):
+        state = self.learning_state(enabled=False)
+        state['version'] = 18
+        for resident in state['residents']:
+            resident['spatialMemory'] = dict(version=1, ownerId=resident['id'], lastProcessedSequence=0,
+                                             dead=False, cells=[])
+            resident['personalLearning']['contract'].update(modelVersion=4, featureCount=320)
+            resident['personalLearning']['residual'] = [0.0] * 320
+        audit.snapshot_metrics(state, 'new-vector-shape-only')
+        self.assert_bad_state(state, lambda s: s.update(version=17))
+        self.assert_bad_state(state, lambda s: s['residents'][0]['personalLearning']['contract'].update(featureCount=321))
+
+    def test_schema18_active_own_food_requires_one_owned_edible_item(self):
+        state = self.with_episode(version=18, pending=True)
+        resident = state['residents'][0]
+        resident.update(task='AGENT_EAT_CARRIED', actionResult='ACCEPTED', agentCount=1,
+                        material='minecraft:sweet_berries', target=dict(x=0, y=64, z=0),
+                        cargo={'minecraft:sweet_berries': 1})
+        episode = self.episode(state)
+        episode['action'] = dict(kind='EAT_CARRIED', target=None, resourceId='minecraft:sweet_berries', count=1)
+        episode['before']['body']['cargo'] = {'minecraft:sweet_berries': 1}
+        episode['accepted']['cargo'] = {'minecraft:sweet_berries': 1}
+        audit.snapshot_metrics(state, 'pending-owned-food')
+        self.assert_bad_state(state, lambda s: s['residents'][0].update(cargo={}))
+        self.assert_bad_state(state, lambda s: s['residents'][0].update(agentCount=2))
+        self.assert_bad_state(state, lambda s: s.update(version=17))
+        self.assert_bad_state(state, lambda s: self.episode(s)['accepted'].update(cargo={}))
+        self.assert_bad_state(state, lambda s: self.episode(s)['before']['body'].update(cargo={}))
+        self.assert_bad_state(state, lambda s: self.episode(s)['action'].update(resourceId='minecraft:bread'))
+        self.assert_bad_state(state, lambda s: s['residents'][0].update(destination=dict(x=0, y=64, z=0)))
+
     def learning_state(self, enabled=True, pending=False, completed=False):
         """Synthetic archival shapes, with declared unknown hashes, never executable model evidence."""
         state = self.with_episode(version=16, pending=not completed) if pending else self.state(20, version=16)

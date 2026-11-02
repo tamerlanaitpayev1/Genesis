@@ -15,6 +15,8 @@ public interface AgentPolicy {
         if (text.startsWith(CandidatePolicy.MAGIC + "\n")) return CandidatePolicy.decode(text);
         if (text.startsWith(CandidatePolicyV2.MAGIC + "\n")) return CandidatePolicyV2.decode(text);
         if (text.startsWith(CandidatePolicyV3.MAGIC + "\n")) return CandidatePolicyV3.decode(text);
+        if (text.startsWith(CandidatePolicyV4.MAGIC + "\n")) return CandidatePolicyV4.decode(text);
+        if (text.startsWith(CandidatePolicyV5.MAGIC + "\n")) return CandidatePolicyV5.decode(text);
         throw new IllegalArgumentException("Unknown local model family");
     }
 }

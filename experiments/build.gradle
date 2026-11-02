@@ -232,3 +232,83 @@ tasks.register('readinessRuntime') {
         println 'Readiness runtime: ' + destination
     }
 }
+
+// Proposed addition to experiments/build.gradle; root integrates after reviewing current file.
+tasks.register('physicalAgentSupplyTrainingV4', JavaExec) {
+    group = 'application'
+    description = 'One fixed own-food V4 trial at equal active-time horizon; validation before reserved test; never installs a model.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.ai.PhysicalAgentSupplyTrainingV4'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '256m'
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    timeout.set(java.time.Duration.ofMinutes(4))
+    [supplyV4Output: '--out', supplyV4WarmPrior: '--warm-v3', supplyV4ExpectedPriorHash: '--expected-prior-hash',
+     supplyV4WorldRevision: '--world-revision', supplyV4ExpectedSensorHash: '--expected-sensor-hash',
+     supplyV4ExpectedWorldHash: '--expected-world-hash', supplyV4ExpectedPolicyHash: '--expected-policy-hash',
+     supplyV4TimeoutSeconds: '--timeout-seconds', supplyV4Baseline: '--v2'].each { key, flag ->
+        def value = providers.gradleProperty(key)
+        if (value.isPresent()) args flag, value.get()
+    }
+}
+
+// Additive fragment only. Root integrates it after checkpoint/review; no existing task changes.
+tasks.register('physicalAgentSuffixAblationV4', JavaExec) {
+    group = 'application'
+    description = 'Suffix-only update-mask ablation on already seen cohorts; no fresh seeds, qualification or promotion.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.ai.PhysicalAgentSuffixAblationV4'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '256m'
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    timeout.set(java.time.Duration.ofMinutes(4))
+    [suffixV4Output: '--out', suffixV4WarmPrior: '--warm-v3', suffixV4ExpectedPriorHash: '--expected-prior-hash',
+     suffixV4OriginalCandidate: '--original-candidate', suffixV4ExpectedOriginalHash: '--expected-original-hash',
+     suffixV4WorldRevision: '--world-revision', suffixV4ExpectedSensorHash: '--expected-sensor-hash',
+     suffixV4ExpectedWorldHash: '--expected-world-hash', suffixV4ExpectedPolicyHash: '--expected-policy-hash',
+     suffixV4TimeoutSeconds: '--timeout-seconds', suffixV4Baseline: '--v2'].each { key, flag ->
+        def value = providers.gradleProperty(key)
+        if (value.isPresent()) args flag, value.get()
+    }
+}
+
+// Optional no-learning development preflight. Root integrates only after protocol/source review.
+tasks.register('p3DevelopmentPreflight', JavaExec) {
+    group = 'verification'
+    description = 'Exactly27 exposed berry-development episodes; fixed collectors; no learning or promotion.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.genesis.ai.P3DevelopmentPreflight'
+    workingDir = rootProject.projectDir
+    maxHeapSize = '256m'
+    jvmArgs '-XX:ActiveProcessorCount=2'
+    timeout.set(java.time.Duration.ofSeconds(240))
+    [p3PreflightOutput: '--out', p3PreflightPrior: '--prior', p3PreflightPriorSha256: '--expected-prior-sha256',
+     p3PreflightNativeVerification: '--parity-verification', p3PreflightNativeVerificationSha256: '--parity-sha256'].each { key, flag ->
+        def value = providers.gradleProperty(key)
+        if (value.isPresent()) args flag, value.get()
+    }
+}
+
+// Source-only proposal: root integrates after checkpoint and frozen protocol review.
+// Each task runs one phase only, with independent prerequisite checks and a new output directory.
+[p3RenewalTrain: 'train', p3RenewalValidate: 'validate', p3RenewalTest: 'test'].each { taskName, phaseName ->
+    tasks.register(taskName, JavaExec) {
+        group = 'verification'
+        description = 'One bounded P3 renewal phase; exact artifacts required; no automatic next phase or installation.'
+        classpath = sourceSets.main.runtimeClasspath
+        mainClass = 'dev.genesis.ai.P3RenewalTraining'
+        workingDir = rootProject.projectDir
+        maxHeapSize = '256m'
+        jvmArgs '-XX:ActiveProcessorCount=2'
+        timeout.set(java.time.Duration.ofSeconds(240))
+        args '--phase', phaseName
+        [p3Output: '--out', p3Prior: '--prior', p3PriorSha256: '--expected-prior-sha256',
+         p3NativeVerification: '--native-verification', p3NativeVerificationSha256: '--native-verification-sha256',
+         p3PreflightDirectory: '--preflight-dir', p3PreflightReplay: '--preflight-replay', p3PreflightReplaySha256: '--preflight-replay-sha256',
+         p3TrainingDirectory: '--training-dir', p3TrainingReplay: '--training-replay', p3TrainingReplaySha256: '--training-replay-sha256',
+         p3ValidationDirectory: '--validation-dir', p3ValidationReplay: '--validation-replay', p3ValidationReplaySha256: '--validation-replay-sha256'].each { key, flag ->
+            def value = providers.gradleProperty(key)
+            if (value.isPresent()) args flag, value.get()
+        }
+    }
+}

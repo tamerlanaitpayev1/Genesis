@@ -148,13 +148,15 @@ public final class WorldAgentProtocol {
         }
     }
 
-    public enum Kind { WAIT, CANCEL, MOVE, HARVEST, DRINK, EAT, DEPOSIT, REST, WITHDRAW, CRAFT, PLACE, EQUIP, TILL }
+    public enum Kind { WAIT, CANCEL, MOVE, HARVEST, DRINK, EAT, DEPOSIT, REST, WITHDRAW, CRAFT, PLACE, EQUIP, TILL, EAT_CARRIED }
 
     /**
      * The token and positive sequence are interpreted by the executor, not by this DTO.
      * WITHDRAW names an item and a quantity; CRAFT names one recipe execution; PLACE names
      * one block or supported plant in its air cell. TILL targets soil and carries no
      * resource/count. Farming requires both soil and its air cell to be observed.
+     * EAT_CARRIED names exactly one own food item, count=1 and no world target.
+     * EAT retains its original observed-container meaning and takes no item parameters.
      * A null CRAFT target requests hand crafting, never an exemption from a
      * recipe's workbench, furnace or powered-machine requirement. The executor resolves
      * supported IDs and validates the physical target, paid inputs and available capacity.
@@ -172,7 +174,7 @@ public final class WorldAgentProtocol {
             switch (kind) {
                 case MOVE, HARVEST, DRINK, EAT, DEPOSIT, WITHDRAW, PLACE, TILL ->
                         require(target != null, "Intent kind requires a target");
-                case WAIT, CANCEL, REST, EQUIP -> require(target == null, "Intent kind cannot have a target");
+                case WAIT, CANCEL, REST, EQUIP, EAT_CARRIED -> require(target == null, "Intent kind cannot have a target");
                 case CRAFT -> { /* The executor distinguishes hand crafting from a physical station. */ }
             }
             switch (kind) {
@@ -180,10 +182,11 @@ public final class WorldAgentProtocol {
                     WorldAgentProtocol.resourceId(resourceId);
                     require(count >= 1 && count <= MAX_WITHDRAW_COUNT, "Withdrawal count must be within 1..64");
                 }
-                case CRAFT, PLACE, EQUIP -> {
+                case CRAFT, PLACE, EQUIP, EAT_CARRIED -> {
                     WorldAgentProtocol.resourceId(resourceId);
-                    require(count == 1, "Crafting, placing or equipping requests exactly one operation");
+                    require(count == 1, "Crafting, placing, equipping or carried eating requests exactly one operation");
                     if (kind == Kind.EQUIP) require(ToolCatalog.find(resourceId).isPresent(), "Equipping requires a supported tool");
+                    if (kind == Kind.EAT_CARRIED) require(AgentFood.supported(resourceId), "Carried eating requires a supported food");
                 }
                 default -> require("".equals(resourceId) && count == 0, "Unexpected parameters for an unparameterized action");
             }

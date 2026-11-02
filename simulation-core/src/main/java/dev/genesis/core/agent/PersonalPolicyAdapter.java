@@ -28,14 +28,17 @@ public final class PersonalPolicyAdapter {
             throw new IllegalArgumentException("Dead lives cannot select actions");
         if (own.pending() != null || view.nextSequence() <= own.lastResolvedSequence()) throw new IllegalArgumentException("Resolve accepted personal sample before another selection");
         List<Intent> choices = base instanceof CandidatePolicy ? CandidatePolicy.candidates(view)
-                : base instanceof CandidatePolicyV2 ? CandidatePolicyV2.candidates(view) : CandidatePolicyV3.candidates(view);
+                : base instanceof CandidatePolicyV2 ? CandidatePolicyV2.candidates(view)
+                : base instanceof CandidatePolicyV3 ? CandidatePolicyV3.candidates(view) : CandidatePolicyV4.candidates(view);
         Intent best = null; double[] selectedRaw = null; double bestScore = Double.NEGATIVE_INFINITY, selectedBase = 0;
         for (Intent candidate : choices) {
             interrupted();
             double[] raw = base instanceof CandidatePolicy ? CandidatePolicy.features(view, candidate)
-                    : base instanceof CandidatePolicyV2 ? CandidatePolicyV2.features(view, candidate) : CandidatePolicyV3.features(view, candidate);
+                    : base instanceof CandidatePolicyV2 ? CandidatePolicyV2.features(view, candidate)
+                    : base instanceof CandidatePolicyV3 ? CandidatePolicyV3.features(view, candidate) : CandidatePolicyV4.features(view, candidate);
             double predicted = base instanceof CandidatePolicy first ? first.score(raw)
-                    : base instanceof CandidatePolicyV2 second ? second.score(raw) : ((CandidatePolicyV3) base).score(raw);
+                    : base instanceof CandidatePolicyV2 second ? second.score(raw)
+                    : base instanceof CandidatePolicyV3 third ? third.score(raw) : ((CandidatePolicyV4) base).score(raw);
             double adjustment = PersonalLearning.adjustment(own, raw);
             double score = predicted + adjustment;
             if (capture != null) capture.candidate(candidate, predicted, adjustment, score);

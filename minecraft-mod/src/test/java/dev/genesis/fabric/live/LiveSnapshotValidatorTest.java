@@ -38,7 +38,7 @@ class LiveSnapshotValidatorTest {
         for (var current : List.of(valid(), withRecordedEpisode(), learningSnapshot(true, true), died)) {
             var old = asVersionSixteen(current); var original = old.deepCopy();
             var upgraded = LiveSnapshotValidator.upgrade(old);
-            assertEquals(17, upgraded.get("version").getAsInt());
+            assertEquals(18, upgraded.get("version").getAsInt());
             assertEquals(original, old);
             assertEquals(original, asVersionSixteen(upgraded));
             for (var entry : upgraded.getAsJsonArray("residents")) {
@@ -128,7 +128,7 @@ class LiveSnapshotValidatorTest {
         for (JsonObject current : List.of(valid(), withRecordedEpisode(), farmingOperation(true), farmingOperation(false), withIncident())) {
             var old = asVersionFifteen(current); var original = old.deepCopy();
             var upgraded = LiveSnapshotValidator.upgrade(old);
-            assertEquals(17, upgraded.get("version").getAsInt());
+            assertEquals(18, upgraded.get("version").getAsInt());
             assertFalse(upgraded.get("personalLearningEnabled").getAsBoolean());
             for (var entry : upgraded.getAsJsonArray("residents")) assertTrue(entry.getAsJsonObject().get("personalLearning").isJsonNull());
             for (var entry : upgraded.getAsJsonArray("residents"))
@@ -310,7 +310,7 @@ class LiveSnapshotValidatorTest {
         var scene = recordedEpisode(old).getAsJsonObject("before");
         scene.getAsJsonArray("localEvents").add(event); scene.addProperty("observedEventCount", 1);
         resident(old).getAsJsonObject("environmentalBurden").addProperty("load", 73);
-        JsonObject original = old.deepCopy(), expected = old.deepCopy(); expected.addProperty("version", 17);
+        JsonObject original = old.deepCopy(), expected = old.deepCopy(); expected.addProperty("version", 18);
         expected.addProperty("personalLearningEnabled", false);
         for (var entry : expected.getAsJsonArray("residents")) entry.getAsJsonObject().add("personalLearning", JsonNull.INSTANCE);
         for (var entry : expected.getAsJsonArray("residents")) {
@@ -402,7 +402,7 @@ class LiveSnapshotValidatorTest {
         JsonObject upgraded = LiveSnapshotValidator.upgrade(old);
         assertEquals(original, old);
         assertEquals(original, asVersionThirteen(upgraded));
-        assertEquals(17, upgraded.get("version").getAsInt());
+        assertEquals(18, upgraded.get("version").getAsInt());
         assertEquals(LiveAgentFactsJson.json(dev.genesis.core.agent.AgentPerception.empty("resident-1")),
                 resident(upgraded).get("witnessMemory"));
         assertEquals(LiveAgentFactsJson.json(dev.genesis.core.biology.EnvironmentalBurden.State.clear()),
@@ -610,7 +610,7 @@ class LiveSnapshotValidatorTest {
         JsonObject upgraded = LiveSnapshotValidator.upgrade(old);
         assertEquals(original, old);
         assertEquals(original, asVersionTwelve(upgraded));
-        assertEquals(17, upgraded.get("version").getAsInt());
+        assertEquals(18, upgraded.get("version").getAsInt());
         assertEquals(LiveAgentExperienceJson.json(AgentExperience.empty("resident-1")), resident(upgraded).get("agentExperience"));
         assertEquals(upgraded, LiveSnapshotValidator.upgrade(upgraded));
     }
@@ -646,7 +646,7 @@ class LiveSnapshotValidatorTest {
         JsonObject upgraded = LiveSnapshotValidator.upgrade(old);
         assertEquals(original, old);
         assertEquals(original, asVersionEleven(upgraded));
-        assertEquals(17, upgraded.get("version").getAsInt());
+        assertEquals(18, upgraded.get("version").getAsInt());
         assertTrue(upgraded.getAsJsonArray("agentBlocks").isEmpty());
         assertEquals(0, resident(upgraded).get("agentCount").getAsInt());
         assertEquals(upgraded, LiveSnapshotValidator.upgrade(upgraded));
@@ -844,7 +844,7 @@ class LiveSnapshotValidatorTest {
                 new LiveResourceMemory.Cell(2, 64, 0), new LiveResourceMemory.Cell(0, 64, 0), 20, true);
         resident(old).add("resourceMemory", LiveResourceMemory.json(memory));
         JsonObject original = old.deepCopy(), upgraded = LiveSnapshotValidator.upgrade(old);
-        assertEquals(original, old); assertEquals(17, upgraded.get("version").getAsInt());
+        assertEquals(original, old); assertEquals(18, upgraded.get("version").getAsInt());
         assertTrue(upgraded.get("mechanicalPlan").isJsonNull());
         assertEquals(original, asVersionNine(upgraded));
         assertEquals(upgraded, LiveSnapshotValidator.upgrade(upgraded));
@@ -989,7 +989,7 @@ class LiveSnapshotValidatorTest {
         JsonObject original = old.deepCopy();
         JsonObject migrated = LiveSnapshotValidator.upgrade(old);
         assertEquals(original, old, "Migration mutated its input");
-        assertEquals(17, migrated.get("version").getAsInt());
+        assertEquals(18, migrated.get("version").getAsInt());
         assertFalse(migrated.get("autonomousDevelopment").getAsBoolean());
         assertEquals(0, migrated.get("lastDevelopmentPlanTick").getAsLong());
         assertEquals(LiveResourceMemory.json(LiveResourceMemory.empty("resident-1")), resident(migrated).get("resourceMemory"));
@@ -1207,7 +1207,7 @@ class LiveSnapshotValidatorTest {
         JsonObject original = legacy.deepCopy();
         JsonObject upgraded = LiveSnapshotValidator.upgrade(legacy);
         assertEquals(original, legacy);
-        assertEquals(17, upgraded.get("version").getAsInt());
+        assertEquals(18, upgraded.get("version").getAsInt());
         assertFalse(upgraded.get("developing").getAsBoolean());
         for (String field : List.of("farmPlots", "developmentPlan", "developmentBuilt")) {
             assertTrue(upgraded.getAsJsonArray(field).isEmpty());
@@ -1266,7 +1266,7 @@ class LiveSnapshotValidatorTest {
         assertFalse(resident(original).has("careTarget"));
         JsonObject upgraded = LiveSnapshotValidator.upgrade(original);
         assertEquals(before, original, "Migration must not mutate the actual old schema document");
-        assertEquals(17, upgraded.get("version").getAsInt());
+        assertEquals(18, upgraded.get("version").getAsInt());
         assertTrue(upgraded.get("society").isJsonNull(), "Migration must not invent a running family experiment");
         assertTrue(upgraded.getAsJsonArray("incidents").isEmpty());
         for (var entry : upgraded.getAsJsonArray("residents")) assertTrue(entry.getAsJsonObject().get("careTarget").isJsonNull());
@@ -1394,7 +1394,7 @@ class LiveSnapshotValidatorTest {
         JsonObject upgraded = LiveSnapshotValidator.upgrade(versionTwo);
         assertEquals(original, versionTwo);
         assertEquals(original, asVersionTwo(upgraded));
-        assertEquals(17, upgraded.get("version").getAsInt());
+        assertEquals(18, upgraded.get("version").getAsInt());
         assertEmptyExchange(upgraded);
         assertEmptyRelocation(upgraded);
         assertDoesNotThrow(() -> LiveSnapshotValidator.validate(upgraded));
@@ -1685,7 +1685,7 @@ class LiveSnapshotValidatorTest {
         JsonObject upgraded = LiveSnapshotValidator.upgrade(previous);
         assertEquals(original, previous);
         assertEquals(original, asVersionThree(upgraded));
-        assertEquals(17, upgraded.get("version").getAsInt());
+        assertEquals(18, upgraded.get("version").getAsInt());
         assertEmptyRelocation(upgraded);
         upgraded.getAsJsonObject("origin").addProperty("x", 17);
         assertEquals(0, upgraded.getAsJsonObject("stockpile").get("x").getAsInt());
@@ -1896,7 +1896,7 @@ class LiveSnapshotValidatorTest {
     private static JsonObject valid() {
         return JsonParser.parseString("""
                 {
-                  "version":17,"personalLearningEnabled":false,"controller":"BASELINE","controllerId":"baseline","agentBlocks":[],
+                  "version":18,"personalLearningEnabled":false,"controller":"BASELINE","controllerId":"baseline","agentBlocks":[],
                   "needs":{"version":1,"profile":"LEGACY"},"dimension":"minecraft:overworld","stockpile":{"x":0,"y":64,"z":0},
                   "autonomousDevelopment":false,"lastDevelopmentPlanTick":0,
                   "quarryCenter":null,"sawmill":null,"smelter":null,"mechanicalPlan":null,
@@ -1925,7 +1925,7 @@ class LiveSnapshotValidatorTest {
         original.remove("quarryCenter"); original.remove("sawmill");
         original.addProperty("version", 4);
         JsonObject upgraded = LiveSnapshotValidator.upgrade(original);
-        assertEquals(17, upgraded.get("version").getAsInt());
+        assertEquals(18, upgraded.get("version").getAsInt());
         assertTrue(upgraded.get("quarryCenter").isJsonNull());
         assertTrue(upgraded.get("sawmill").isJsonNull());
         assertTrue(upgraded.get("smelter").isJsonNull());
@@ -2000,7 +2000,7 @@ class LiveSnapshotValidatorTest {
             JsonObject before = original.deepCopy();
             JsonObject upgraded = LiveSnapshotValidator.upgrade(original);
             assertEquals(before, original, "Migration mutated its input for " + task);
-            assertEquals(17, upgraded.get("version").getAsInt());
+            assertEquals(18, upgraded.get("version").getAsInt());
             assertTrue(upgraded.get("smelter").isJsonNull());
             assertEquals(original, asVersionFive(upgraded), "Migration changed a preexisting field for " + task);
             assertDoesNotThrow(() -> LiveSnapshotValidator.validate(upgraded));

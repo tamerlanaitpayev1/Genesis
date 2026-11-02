@@ -41,6 +41,8 @@ public final class LiveLocalAgentRuntime implements AutoCloseable {
     public static final String MODEL_RESOURCE = "/data/genesis/agent/local-policy-v1.txt";
     public static final String V2_MODEL_RESOURCE = "/data/genesis/agent/local-policy-v2.txt";
     public static final String V3_MODEL_RESOURCE = "/data/genesis/agent/local-policy-v3.txt";
+    public static final String V4_MODEL_RESOURCE = "/data/genesis/agent/local-policy-v4.txt";
+    public static final String V5_MODEL_RESOURCE = "/data/genesis/agent/local-policy-v5.txt";
     static final int MAX_ARTIFACT_BYTES = AgentPolicy.MAX_MODEL_BYTES;
     static final long DECISION_TIMEOUT_NANOS = TimeUnit.SECONDS.toNanos(2);
     private static final AtomicInteger THREAD_IDS = new AtomicInteger();
@@ -128,7 +130,7 @@ public final class LiveLocalAgentRuntime implements AutoCloseable {
 
     /** Reopening always selects the saved family AND exact weights, regardless of the newest packaged artifact. */
     public static AgentPolicy bundledModelForIdentity(String savedIdentity) throws IOException {
-        if (savedIdentity == null || !savedIdentity.matches("local-v[123]:[0-9a-f]{64}"))
+        if (savedIdentity == null || !savedIdentity.matches("local-v[12345]:[0-9a-f]{64}"))
             throw new IOException("Unsupported saved local model version or malformed identity; controller preserved");
         return readBundled(savedIdentity.charAt(7) - '0', savedIdentity, false);
     }
@@ -144,6 +146,8 @@ public final class LiveLocalAgentRuntime implements AutoCloseable {
             case 1 -> MODEL_RESOURCE;
             case 2 -> V2_MODEL_RESOURCE;
             case 3 -> V3_MODEL_RESOURCE;
+            case 4 -> V4_MODEL_RESOURCE;
+            case 5 -> V5_MODEL_RESOURCE;
             default -> throw new IOException("Unsupported bundled model version");
         };
         try (InputStream stream = LiveLocalAgentRuntime.class.getResourceAsStream(path)) {
@@ -176,14 +180,16 @@ public final class LiveLocalAgentRuntime implements AutoCloseable {
     public static String identity(CandidatePolicy model) { return identity((AgentPolicy) model); }
     public static String identity(AgentPolicy model) {
         Objects.requireNonNull(model);
-        if (model.version() < 1 || model.version() > 3) throw new IllegalArgumentException("Unsupported local model version");
+        if (model.version() < 1 || model.version() > 5) throw new IllegalArgumentException("Unsupported local model version");
         return "local-v" + model.version() + ":" + model.sha256();
     }
     public String identity() { return identity(model); }
     /** Immutable, already-bound base; wrappers cannot claim the exact executable feature contract. */
     public AgentPolicy verifiedBasePolicy() {
         if (!(model instanceof CandidatePolicy) && !(model instanceof dev.genesis.core.agent.CandidatePolicyV2)
-                && !(model instanceof dev.genesis.core.agent.CandidatePolicyV3))
+                && !(model instanceof dev.genesis.core.agent.CandidatePolicyV3)
+                && !(model instanceof dev.genesis.core.agent.CandidatePolicyV4)
+                && !(model instanceof dev.genesis.core.agent.CandidatePolicyV5))
             throw new IllegalStateException("Runtime base is not a concrete verified policy");
         return model;
     }
@@ -194,6 +200,8 @@ public final class LiveLocalAgentRuntime implements AutoCloseable {
         if (closed || !settlement.agentPaused() || !"AGENT".equals(settlement.controller()) || !identity().equals(settlement.controllerId()))
             throw new IllegalStateException("Learning configuration requires the attached current controller and paused colony");
         AgentPolicy verified = verifiedBasePolicy();
+        if (enabled && verified instanceof dev.genesis.core.agent.CandidatePolicyV5)
+            throw new IllegalArgumentException("V5 private learning is not supported; retained personal state must remain unchanged");
         suspend();
         if (!computationExited()) throw new IllegalStateException("Computation stop requested; actual exit is not yet confirmed. Retry after exit.");
         settlement.configurePersonalLearning(enabled, verified);
@@ -292,7 +300,9 @@ public final class LiveLocalAgentRuntime implements AutoCloseable {
                 if (personal.pending() != null) work = Work.LEARN;
             }
             // Learning needs only immutable own experience/body, never a second resource scan.
-            var observation = settlement.observeAgent(resident, work == Work.LEARN ? List.of() : modelSensorTargets(body.getBlockPos()));
+            var targets = work == Work.LEARN ? List.<WorldAgentProtocol.Position>of() : modelSensorTargets(body.getBlockPos());
+            var observation = model.version() == 5 ? settlement.observeAgentV5(resident, targets)
+                    : settlement.observeAgent(resident, targets);
             // Observe is authoritative; a future task vocabulary must not accidentally replace paid work.
             if (!observation.activeTask().isEmpty() && !"IDLE".equals(observation.activeTask())) continue;
             // A temporarily idle-but-unfinished episode must not consume every resident's sensing budget.
@@ -415,12 +425,14 @@ public final class LiveLocalAgentRuntime implements AutoCloseable {
         if (model instanceof CandidatePolicy first) return first.decide(view, capture);
         if (model instanceof dev.genesis.core.agent.CandidatePolicyV2 second) return second.decide(view, capture);
         if (model instanceof dev.genesis.core.agent.CandidatePolicyV3 third) return third.decide(view, capture);
+        if (model instanceof dev.genesis.core.agent.CandidatePolicyV4 fourth) return fourth.decide(view, capture);
+        if (model instanceof dev.genesis.core.agent.CandidatePolicyV5 fifth) return fifth.decide(view, capture);
         throw new IllegalStateException("No concrete scoring loop available for diagnostic capture");
     }
 
     /** Fixed geometry, independent of resource locations: floor/feet/head for nearby navigation and four rays. */
     private List<WorldAgentProtocol.Position> modelSensorTargets(BlockPos origin) {
-        if (model.version() == 3) return dev.genesis.core.agent.AgentSensorV3.targets(
+        if (model.version() == 3 || model.version() == 4 || model.version() == 5) return dev.genesis.core.agent.AgentSensorV3.targets(
                 new WorldAgentProtocol.Position(origin.getX(), origin.getY(), origin.getZ()));
         return sensorTargets(origin);
     }
